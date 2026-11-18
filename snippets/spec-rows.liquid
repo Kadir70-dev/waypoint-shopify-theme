@@ -11,6 +11,7 @@
     {% render 'spec-rows', product: product, format: 'line', limit: 2 %}
     {% render 'spec-rows', product: product, format: 'ledger' %}
     {% render 'spec-rows', product: product, format: 'data' %}   (JSON for Compare)
+    Add fallback: false to hide the derived type/option rows (product page).
 
   Empty output means there is nothing verified to show: callers must hide
   their wrapper in that case.
@@ -39,6 +40,18 @@
   endfor
 
   if shown == 0
+    for pair in product.metafields.specs
+      assign pair_text = pair[1] | metafield_text | strip
+      if pair_text != blank
+        assign pair_label = pair[0] | replace: '_', ' ' | capitalize
+        assign labels = labels | append: pair_label | append: sep
+        assign values = values | append: pair_text | append: sep
+        assign shown = shown | plus: 1
+      endif
+    endfor
+  endif
+
+  if shown == 0 and fallback != false
     if product.type != blank
       assign labels = labels | append: 'products.spec.type' | t | append: sep
       assign values = values | append: product.type | append: sep

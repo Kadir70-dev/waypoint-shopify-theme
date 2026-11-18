@@ -92,3 +92,54 @@
 .compare-table tbody th { font-family: var(--font-display); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); font-weight: 500; position: sticky; inset-inline-start: 0; background: var(--surface); }
 .compare-table td { font-variant-numeric: tabular-nums; }
 .compare-dialog__note { padding: 14px 20px; color: var(--muted); font-size: 13px; }
+
+/* ---- Product page: glance, specs, buying guide, character ---- */
+.product-buybox__glance { width: 100%; margin-block: 6px 4px; }
+.product-buybox__glance .eyebrow { margin: 0 0 2px; }
+.buying-guide, .product-specs { padding-block: 22px; border-bottom: 1px solid var(--border); }
+.buying-guide__box { margin-top: 18px; }
+.buying-guide__box h3 { font-family: var(--font-display); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+.buying-guide .rte { color: var(--text); font-size: 14px; line-height: 1.6; }
+.product-info { display: grid; gap: 0; }
+@media (min-width: 990px) {
+  :root[data-character="ledger"] .product-info { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 5vw, 72px); }
+  :root[data-character="ledger"] .product-info > .product-accordions { grid-column: 1 / -1; }
+  :root[data-character="gallery"] .product-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  :root[data-character="gallery"] .product-buybox { position: sticky; top: 96px; align-self: start; }
+}
+:root[data-character="ledger"] .product-buybox__title { text-transform: none; letter-spacing: var(--tracking-tight); }
+:root[data-character="gallery"] .product-gallery__main { border-radius: var(--tl-card-radius); overflow: hidden; }
+
+/* ---- Auto-numbered markers (counter resets per page; purely decorative) ---- */
+#MainContent { counter-reset: tl; }
+.tl-marker { counter-increment: tl; }
+.tl-marker__n::before { content: counter(tl, decimal-leading-zero); }
+
+/* ---- Activity finder tiles (category grid) ---- */
+.ccard--field { min-height: 0; aspect-ratio: 3 / 4; border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: var(--tl-card-radius); display: flex; }
+:root[data-character="gallery"] .ccard--field { aspect-ratio: 4 / 5; border-color: transparent; }
+.ccard--field img { opacity: .9; }
+.ccard--field::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(8,12,10,.78)); pointer-events: none; }
+.ccard--field.tl-contour::after { background: none; }
+.ccard__field-index { position: absolute; z-index: 2; inset-block-start: 14px; inset-inline-start: 16px; font-family: var(--tl-mono); font-size: 11px; letter-spacing: .06em; color: var(--accent-light); counter-increment: tile; }
+.ccard__field-index::before { content: counter(tile, decimal-leading-zero); }
+.tile-grid { counter-reset: tile; }
+:root[data-character="gallery"] .ccard__field-index { display: none; }
+.ccard__field-body { position: relative; z-index: 2; align-self: flex-end; width: 100%; padding: 18px 16px 16px; display: grid; gap: 4px; }
+.ccard__field-label { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 28px); line-height: 1.05; letter-spacing: var(--tracking-tight); color: var(--text); text-wrap: balance; }
+.ccard--field:not(.tl-contour) .ccard__field-label, .ccard--field:not(.tl-contour) .ccard__field-sub, .ccard--field:not(.tl-contour) .ccard__field-meta { color: #F4EFE4; }
+.ccard__field-sub { font-size: 13px; color: var(--muted); }
+.ccard__field-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-strong); font-family: var(--tl-mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ccard--field:not(.tl-contour) .ccard__field-meta { border-top-color: rgba(244,239,228,.35); }
+.ccard__field-arrow svg { width: 18px; height: 18px; transition: transform var(--dur-base) var(--ease-out-slow); }
+.ccard--field:hover .ccard__field-arrow svg, .ccard--field:focus-visible .ccard__field-arrow svg { transform: translateX(4px); }
+[dir="rtl"] .ccard__field-arrow svg { transform: scaleX(-1); }
+.ccard--field:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.tile-grid:not(.tile-grid--path) { gap: 16px; background: transparent; }
+@media (min-width: 750px) { .tile-grid:not(.tile-grid--path) { gap: 20px; } }
+
+/* ---- Character overrides that must beat the collection/ios rules (same specificity, later file) ---- */
+:root[data-character="ledger"] .pcard__media { border-radius: 0; }
+:root[data-character="ledger"] .collection-page .product-grid[data-context="collection"] > .pcard,
+:root[data-character="ledger"] .product-grid > .pcard { border-top: 2px solid var(--text); }
+:root[data-character="gallery"] .pcard__media { border-radius: var(--tl-card-radius); }

@@ -14,6 +14,8 @@
 {%- endif -%}
 {%- render 'price', product: product, variant: current_variant -%}
 {%- if cart.taxes_included -%}<p class="product-buybox__tax-note">{{ 'products.tax_included' | t }}</p>{%- endif -%}
+{%- capture glance -%}{%- render 'spec-rows', product: product, format: 'ledger', limit: 3, fallback: false -%}{%- endcapture -%}
+{%- if glance != blank -%}<div class="product-buybox__glance"><p class="eyebrow">{{ 'products.spec.at_a_glance' | t }}</p>{{ glance }}</div>{%- endif -%}
 {%- render 'promo-strip', inline: true -%}
 
 {%- if current_variant.available == false -%}

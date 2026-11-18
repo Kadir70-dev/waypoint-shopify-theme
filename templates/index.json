@@ -51,14 +51,16 @@
         "heading": "Explore the collection",
         "subheading": "Find your next outdoor companion.",
         "products_to_show": 6,
-        "show_view_all": true
+        "show_view_all": true,
+        "eyebrow": "Field kit"
       }
     },
     "shop-by-category": {
       "type": "category-grid",
       "settings": {
-        "heading": "Shop by Category",
-        "path_cards": true
+        "heading": "Shop by activity",
+        "path_cards": false,
+        "eyebrow": "Browse"
       },
       "blocks": {
         "tile-1": {

@@ -15,7 +15,6 @@
 {%- endcomment -%}
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
-  assign specs = product.metafields.specs
 -%}
 
 {%- comment -%}
@@ -166,17 +165,26 @@
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when 'specifications' -%}
-            {%- if specs.size > 0 -%}
+            {%- capture spec_ledger -%}{%- render 'spec-rows', product: product, format: 'ledger', fallback: false -%}{%- endcapture -%}
+            {%- if spec_ledger != blank -%}
               <div class="product-specs" {{ block.shopify_attributes }}>
-                <h2 class="product-specs__heading">{{ 'products.specifications' | t }}</h2>
-                <dl>
-                  {%- for pair in specs -%}
-                    <div class="product-specs__row">
-                      <dt>{{ pair[0] | replace: '_', ' ' | capitalize }}</dt>
-                      <dd>{{ pair[1].value }}</dd>
-                    </div>
-                  {%- endfor -%}
+                <div class="tl-marker"><span class="tl-marker__n" aria-hidden="true"></span><i class="tl-marker__rule" aria-hidden="true"></i><span class="tl-marker__label">{{ 'products.specifications' | t }}</span></div>
+                {{ spec_ledger }}
+              </div>
+            {%- endif -%}
+          {%- when 'buying_guide' -%}
+            {%- assign guide_in_box = block.settings.in_the_box -%}
+            {%- if block.settings.best_for != blank or block.settings.less_ideal_for != blank or block.settings.pairs_with != blank or guide_in_box != blank -%}
+              <div class="buying-guide" {{ block.shopify_attributes }}>
+                <div class="tl-marker"><span class="tl-marker__n" aria-hidden="true"></span><i class="tl-marker__rule" aria-hidden="true"></i><span class="tl-marker__label">{{ block.settings.heading | escape }}</span></div>
+                <dl class="ledger">
+                  {%- if block.settings.best_for != blank -%}<div class="ledger__row"><dt>{{ block.settings.best_for_label | escape }}</dt><dd>{{ block.settings.best_for | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.less_ideal_for != blank -%}<div class="ledger__row"><dt>{{ block.settings.less_ideal_label | escape }}</dt><dd>{{ block.settings.less_ideal_for | escape }}</dd></div>{%- endif -%}
+                  {%- if block.settings.pairs_with != blank -%}<div class="ledger__row"><dt>{{ block.settings.pairs_with_label | escape }}</dt><dd>{{ block.settings.pairs_with | escape }}</dd></div>{%- endif -%}
                 </dl>
+                {%- if guide_in_box != blank -%}
+                  <div class="buying-guide__box"><h3>{{ block.settings.in_the_box_label | escape }}</h3><div class="rte">{{ guide_in_box }}</div></div>
+                {%- endif -%}
               </div>
             {%- endif -%}
           {%- when 'accordion' -%}
@@ -490,7 +498,24 @@
       "type": "specifications",
       "name": "Specifications",
       "settings": [
-        { "type": "paragraph", "content": "Reads the product's \"specs\" metafield namespace (Settings > Custom data > Products), one metafield per spec row. Renders nothing if none are defined." }
+        { "type": "paragraph", "content": "Shows verified spec rows as a ledger: the rows mapped in Theme settings > Product > Spec rows, otherwise the product's \"specs\" metafield namespace. Renders nothing if none have a value." }
+      ]
+    },
+    {
+      "type": "buying_guide",
+      "name": "Buying guide",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Merchant-written purchase guidance. Every field is optional and hidden when empty; connect a product metafield with the dynamic source icon so each product shows its own verified text. Nothing is pre-filled." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Choosing this gear" },
+        { "type": "text", "id": "best_for_label", "label": "Best-for label", "default": "Best for" },
+        { "type": "text", "id": "best_for", "label": "Best for" },
+        { "type": "text", "id": "less_ideal_label", "label": "Less ideal label", "default": "Less ideal for" },
+        { "type": "text", "id": "less_ideal_for", "label": "Less ideal for" },
+        { "type": "text", "id": "pairs_with_label", "label": "Pairs-with label", "default": "Pairs with" },
+        { "type": "text", "id": "pairs_with", "label": "Pairs with" },
+        { "type": "text", "id": "in_the_box_label", "label": "In-the-box heading", "default": "In the box" },
+        { "type": "richtext", "id": "in_the_box", "label": "In the box" }
       ]
     },
     {

@@ -37,18 +37,21 @@
     </span>
   </a>
 {%- else -%}
-  <a href="{{ category_href }}" class="ccard" data-reveal>
+  {%- if collection != blank -%}{%- assign category_href = link | default: collection.url -%}{%- endif -%}
+  <a href="{{ category_href }}" class="ccard ccard--field{% unless image %} tl-contour{% endunless %}" data-reveal>
     {%- if image -%}
-      {{ image | image_url: width: 500 | image_tag: loading: 'lazy', alt: label, widths: '300, 500', sizes: '(min-width: 750px) 25vw, 50vw' }}
-    {%- else -%}
-      {{ 'collection-1' | placeholder_svg_tag: 'ccard__placeholder' }}
+      {{ image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', widths: '300, 500, 700', sizes: '(min-width: 750px) 25vw, 50vw' }}
     {%- endif -%}
-    <span class="ccard__label">
-      <span>
-        <span style="display:block;font-family:var(--font-display);font-size:16px;text-transform:uppercase">{{ label }}</span>
-        {%- if sublabel != blank -%}<span style="display:block;font-size:12px;color:#ddd;margin-top:2px">{{ sublabel }}</span>{%- endif -%}
+    <span class="ccard__field-index" aria-hidden="true"></span>
+    <span class="ccard__field-body">
+      <span class="ccard__field-label">{{ label }}</span>
+      {%- if sublabel != blank -%}<span class="ccard__field-sub">{{ sublabel }}</span>{%- endif -%}
+      <span class="ccard__field-meta">
+        {%- if collection != blank and collection.products_count > 0 -%}
+          <span>{%- if collection.products_count == 1 -%}{{ 'collection.products_count_one' | t: count: collection.products_count }}{%- else -%}{{ 'collection.products_count_other' | t: count: collection.products_count }}{%- endif -%}</span>
+        {%- endif -%}
+        <span class="ccard__field-arrow" aria-hidden="true">{%- render 'icon-arrow-right' -%}</span>
       </span>
-      {%- render 'icon-arrow-right' -%}
     </span>
   </a>
 {%- endif -%}

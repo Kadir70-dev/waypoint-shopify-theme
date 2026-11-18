@@ -1,3 +1,5 @@
+{%- comment -%}LOCATIONS-GUARD: an empty finder is only shown in the theme editor, never to shoppers.{%- endcomment -%}
+{%- if section.blocks.size > 0 or request.design_mode -%}
 {{ 'component-branch-locations.css' | asset_url | stylesheet_tag }}
 {% if section.settings.maptiler_key != blank and section.blocks.size > 0 %}
   {{ 'maplibre-gl.css' | asset_url | stylesheet_tag }}
@@ -152,6 +154,8 @@
     {%- endif -%}
   </div>
 </section>
+
+{%- endif -%}
 
 {% schema %}
 {
