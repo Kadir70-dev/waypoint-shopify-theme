@@ -1,0 +1,31 @@
+{%- comment -%}
+  Compare tray + dialog. Rendered once per collection page, outside the
+  regions that ajax filtering swaps. Behaviour lives in assets/compare.js.
+{%- endcomment -%}
+{%- if settings.show_compare -%}
+  <script src="{{ 'compare.js' | asset_url }}" defer></script>
+  <div class="compare-tray" data-compare-tray hidden
+    data-label-count="{{ 'compare.tray_count' | t: count: '__COUNT__' | escape }}"
+    data-label-remove="{{ 'compare.remove' | t: title: '__TITLE__' | escape }}"
+    data-label-max="{{ 'compare.max' | t | escape }}"
+    data-label-price="{{ 'compare.row_price' | t | escape }}"
+    data-label-availability="{{ 'compare.row_availability' | t | escape }}"
+    data-label-in-stock="{{ 'compare.in_stock' | t | escape }}"
+    data-label-sold-out="{{ 'compare.sold_out' | t | escape }}"
+    data-label-no-specs="{{ 'compare.no_specs' | t | escape }}">
+    <div class="compare-tray__inner page-width">
+      <strong class="compare-tray__title">{{ 'compare.tray_title' | t }}</strong>
+      <ul class="compare-tray__items" data-compare-items></ul>
+      <span class="compare-tray__count" data-compare-count aria-live="polite"></span>
+      <button type="button" class="btn btn-sm btn-outline" data-compare-clear>{{ 'compare.clear' | t }}</button>
+      <button type="button" class="btn btn-sm" data-compare-open disabled>{{ 'compare.open' | t }}</button>
+    </div>
+  </div>
+  <dialog class="compare-dialog" data-compare-dialog aria-labelledby="CompareHeading">
+    <div class="compare-dialog__head">
+      <h2 id="CompareHeading">{{ 'compare.heading' | t }}</h2>
+      <button type="button" class="compare-dialog__close" data-compare-close aria-label="{{ 'compare.close' | t }}">{%- render 'icon-close' -%}</button>
+    </div>
+    <div class="compare-dialog__scroll" data-compare-table></div>
+  </dialog>
+{%- endif -%}

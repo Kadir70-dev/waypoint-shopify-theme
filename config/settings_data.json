@@ -23,7 +23,9 @@
       "social_facebook_url": "",
       "social_linkedin_url": "",
       "social_youtube_url": "",
-      "social_spotify_url": ""
+      "social_spotify_url": "",
+      "layout_character": "gallery",
+      "show_compare": true
     },
     "Cairnfield": {
       "color_preset": "dark",
@@ -47,7 +49,9 @@
       "social_facebook_url": "",
       "social_linkedin_url": "",
       "social_youtube_url": "",
-      "social_spotify_url": ""
+      "social_spotify_url": "",
+      "layout_character": "ledger",
+      "show_compare": true
     }
   }
 }

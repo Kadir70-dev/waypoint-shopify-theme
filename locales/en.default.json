@@ -258,6 +258,12 @@
     "preorder": {
       "configured": "Purchase options configured",
       "notice": "Pre-order checkout becomes available only after the merchant configures a compatible Shopify pre-order app and a product selling plan. This campaign does not take reservations or payments."
+    },
+    "spec": {
+      "type": "Type",
+      "at_a_glance": "At a glance",
+      "details": "Details",
+      "best_for": "Best for"
     }
   },
   "sections": {
@@ -375,5 +381,22 @@
     "map_no_pin": "A verified map pin is not configured for [name]. Use its address link, if available.",
     "map_imagery_error": "Map imagery could not load. Check your MapTiler key, allowed domain and internet connection. Branch addresses remain available on the left.",
     "map_unavailable": "Interactive map unavailable. Check the public MapTiler key, domain restrictions, and browser WebGL support."
+  },
+  "compare": {
+    "add": "Compare",
+    "added": "Added to compare",
+    "tray_title": "Compare",
+    "tray_count": "{{ count }} of 3 selected",
+    "open": "Compare now",
+    "clear": "Clear",
+    "remove": "Remove {{ title }}",
+    "max": "You can compare up to 3 products",
+    "heading": "Compare products",
+    "close": "Close comparison",
+    "row_price": "Price",
+    "row_availability": "Availability",
+    "in_stock": "In stock",
+    "sold_out": "Sold out",
+    "no_specs": "No verified specs have been added for these products yet."
   }
 }

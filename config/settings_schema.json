@@ -134,6 +134,23 @@
         "default": "sharp"
       },
       {
+        "type": "select",
+        "id": "layout_character",
+        "label": "t:settings.layout.layout_character.label",
+        "info": "t:settings.layout.layout_character.info",
+        "options": [
+          {
+            "value": "ledger",
+            "label": "t:settings.layout.layout_character.ledger"
+          },
+          {
+            "value": "gallery",
+            "label": "t:settings.layout.layout_character.gallery"
+          }
+        ],
+        "default": "ledger"
+      },
+      {
         "type": "range",
         "id": "page_width",
         "label": "t:settings.layout.page_width.label",
@@ -298,6 +315,19 @@
         "type": "checkbox",
         "id": "show_sticky_atc_mobile",
         "label": "t:settings.product.show_sticky_atc_mobile.label",
+        "default": true
+      },
+      {
+        "type": "textarea",
+        "id": "spec_metafields",
+        "label": "t:settings.product.spec_metafields.label",
+        "info": "t:settings.product.spec_metafields.info"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_compare",
+        "label": "t:settings.product.show_compare.label",
+        "info": "t:settings.product.show_compare.info",
         "default": true
       }
     ]

@@ -69,6 +69,12 @@
       },
       "spacing_scale": {
         "label": "Spacing scale"
+      },
+      "layout_character": {
+        "label": "Layout character",
+        "info": "Ledger: dense, spec-forward product cards and hairline structure. Gallery: larger imagery, softer cards and calmer headers.",
+        "ledger": "Ledger",
+        "gallery": "Gallery"
       }
     },
     "cart": {
@@ -103,6 +109,14 @@
       "name": "Product Page",
       "show_sticky_atc_mobile": {
         "label": "Show sticky add-to-cart bar on mobile"
+      },
+      "spec_metafields": {
+        "label": "Spec rows (one per line)",
+        "info": "Format: Label|namespace.key, for example Weight|custom.weight. Only rows with a value are shown; nothing is invented. Used on product cards, the product page and Compare."
+      },
+      "show_compare": {
+        "label": "Show Compare on collections",
+        "info": "Lets shoppers pick up to 3 products and compare the spec rows above."
       }
     },
     "icons": {

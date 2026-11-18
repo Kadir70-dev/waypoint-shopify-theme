@@ -1,0 +1,94 @@
+/*
+  Field Ledger — Cairnfield / Daylight identity layer.
+
+  What this file is for: a recognisable look that survives changing demo
+  photos and logos. It is built from four things that never depend on an
+  image: (1) a topographic contour motif, (2) numbered scale-bar section
+  markers, (3) "ledger" rows (label ··· value) for verified specs, and
+  (4) a layout character (ledger | gallery) that changes structure, not
+  just colour. Colours always come from tokens.css.
+*/
+
+:root {
+  --tl-contour: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.1%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M345 200 L353 204 L356 209 L355 213 L351 217 L346 219 L340 221 L333 222 L326 222 L319 221 L314 219 L309 218 L306 219 L304 221 L300 224 L296 226 L292 225 L288 222 L286 219 L284 217 L280 217 L272 219 L260 221 L249 222 L241 219 L239 214 L244 209 L254 204 L264 200 L273 198 L277 196 L279 195 L278 193 L277 190 L277 187 L276 184 L276 180 L276 175 L279 170 L283 167 L288 166 L295 167 L300 170 L305 172 L309 172 L315 171 L321 170 L327 171 L330 175 L328 181 L323 187 L317 193 L313 196 L315 196 L323 196 L334 197Z%22/%3E%3Cpath d=%22M372 199 L376 204 L379 210 L381 217 L381 224 L377 230 L369 234 L357 235 L343 232 L331 228 L322 225 L317 225 L313 229 L309 236 L303 242 L295 246 L287 247 L279 245 L273 241 L267 237 L260 235 L252 233 L244 231 L236 227 L232 222 L231 216 L232 210 L235 204 L239 199 L244 194 L249 190 L255 187 L261 185 L264 182 L265 178 L262 171 L260 162 L260 152 L264 144 L273 140 L284 141 L294 146 L303 152 L310 157 L317 159 L323 159 L331 160 L338 161 L344 164 L347 169 L348 174 L349 179 L352 183 L357 186 L362 189 L368 194Z%22/%3E%3Cpath d=%22M401 197 L399 204 L401 212 L403 220 L404 229 L400 237 L390 242 L376 244 L360 243 L347 241 L337 240 L329 241 L323 246 L315 252 L306 257 L296 262 L284 264 L272 264 L260 263 L248 260 L238 255 L232 248 L228 239 L228 231 L228 223 L227 216 L224 210 L219 204 L215 197 L215 190 L219 184 L227 178 L236 174 L242 170 L245 164 L244 155 L244 145 L248 134 L256 126 L268 122 L281 123 L295 126 L306 131 L317 136 L325 141 L333 145 L340 150 L347 153 L354 156 L363 159 L374 161 L385 164 L395 168 L402 174 L405 182 L404 190Z%22/%3E%3Cpath d=%22M434 196 L429 205 L426 214 L424 223 L419 232 L412 240 L402 246 L391 251 L379 254 L367 258 L356 261 L345 265 L334 268 L322 270 L310 272 L296 275 L282 278 L266 281 L248 282 L232 279 L220 272 L214 261 L213 248 L216 236 L218 226 L217 218 L211 211 L203 204 L196 196 L192 187 L193 178 L198 169 L204 161 L210 154 L216 145 L222 136 L230 128 L240 121 L253 116 L266 112 L281 110 L295 109 L310 110 L323 114 L335 120 L345 128 L352 136 L359 142 L369 145 L383 146 L400 147 L418 150 L433 155 L442 164 L444 175 L440 186Z%22/%3E%3Cpath d=%22M471 194 L465 206 L456 217 L446 226 L434 234 L422 241 L413 248 L405 257 L398 267 L389 277 L377 285 L362 290 L346 292 L329 292 L313 291 L297 291 L280 293 L261 295 L242 295 L224 290 L210 281 L202 269 L199 256 L198 243 L197 232 L195 222 L190 213 L185 204 L179 194 L175 184 L172 173 L170 161 L171 148 L176 136 L185 125 L199 117 L216 112 L234 109 L251 107 L266 104 L281 100 L296 96 L313 93 L329 95 L345 100 L357 108 L368 117 L379 123 L392 127 L408 130 L427 133 L445 138 L460 146 L470 157 L474 169 L474 182Z%22/%3E%3Cpath d=%22M504 193 L498 207 L486 219 L470 230 L453 238 L439 245 L430 254 L423 266 L418 279 L409 293 L395 304 L377 312 L357 315 L336 315 L316 314 L296 312 L276 310 L257 307 L238 302 L222 295 L208 285 L195 275 L185 264 L176 253 L168 241 L164 229 L161 217 L161 205 L160 193 L156 181 L151 167 L145 153 L143 137 L148 121 L161 109 L180 101 L203 97 L226 96 L246 94 L264 92 L281 88 L298 84 L316 81 L335 81 L353 83 L371 87 L388 92 L405 97 L422 103 L439 110 L454 118 L467 129 L478 140 L488 152 L497 165 L503 179Z%22/%3E%3Cpath d=%22M527 192 L523 207 L512 221 L497 234 L482 245 L468 255 L458 266 L449 279 L439 293 L426 306 L409 318 L389 327 L367 334 L343 338 L319 338 L295 336 L273 329 L253 320 L236 308 L221 297 L206 288 L189 280 L171 272 L154 262 L140 250 L132 236 L129 221 L130 206 L130 192 L129 177 L125 162 L122 145 L124 128 L132 112 L148 99 L168 89 L191 83 L214 79 L237 76 L258 73 L279 72 L299 70 L319 70 L340 69 L361 67 L384 66 L408 66 L432 70 L453 78 L470 90 L481 104 L490 119 L497 133 L506 147 L516 161 L524 176Z%22/%3E%3Cpath d=%22M541 190 L539 207 L533 223 L526 238 L517 254 L507 269 L495 283 L479 296 L461 308 L442 319 L421 329 L399 339 L376 348 L350 355 L322 358 L295 355 L270 345 L249 332 L231 318 L215 306 L198 296 L178 288 L157 280 L135 270 L118 257 L105 242 L98 225 L94 208 L92 190 L92 173 L95 155 L102 138 L112 122 L127 107 L143 93 L161 81 L181 70 L202 61 L226 54 L251 51 L276 51 L300 53 L322 53 L345 52 L370 49 L397 45 L427 44 L455 48 L478 58 L496 73 L508 90 L516 108 L523 125 L529 141 L536 157 L540 174Z%22/%3E%3Cpath d=%22M555 189 L554 206 L555 224 L556 243 L554 263 L547 283 L532 300 L510 314 L486 325 L460 334 L435 342 L409 351 L383 360 L355 367 L326 369 L296 365 L269 357 L245 346 L223 333 L202 322 L182 311 L161 301 L140 289 L120 276 L101 262 L84 246 L70 228 L59 209 L53 189 L55 168 L65 149 L82 131 L102 116 L121 102 L139 88 L155 73 L173 59 L193 45 L217 36 L244 30 L272 28 L299 29 L326 29 L352 27 L381 25 L411 24 L441 27 L469 34 L495 45 L516 60 L532 77 L545 95 L554 114 L558 134 L559 153 L558 171Z%22/%3E%3Cpath d=%22M579 187 L580 207 L583 227 L587 249 L586 271 L578 293 L561 313 L538 329 L510 342 L481 352 L451 360 L421 367 L391 371 L360 374 L329 373 L298 370 L269 365 L240 359 L212 352 L185 343 L160 331 L138 317 L119 301 L102 284 L84 267 L65 250 L46 231 L31 210 L25 187 L28 164 L42 143 L63 124 L86 108 L108 93 L128 79 L146 63 L164 48 L186 33 L211 21 L238 12 L267 5 L298 -0 L329 -3 L361 -4 L392 -1 L423 5 L452 14 L480 25 L506 37 L530 51 L553 66 L571 84 L584 104 L588 126 L587 147 L583 168Z%22/%3E%3Cpath d=%22M618 186 L619 208 L620 231 L618 254 L612 277 L600 300 L582 321 L560 340 L533 357 L502 370 L469 379 L434 383 L399 383 L364 381 L332 378 L300 376 L268 375 L235 374 L201 371 L168 363 L138 350 L114 334 L94 314 L77 295 L59 275 L42 255 L26 233 L14 210 L11 186 L15 162 L28 139 L45 118 L65 99 L86 81 L107 65 L130 49 L154 35 L179 21 L205 8 L233 -5 L263 -18 L296 -28 L332 -34 L369 -33 L404 -27 L436 -15 L464 -0 L491 15 L517 29 L544 43 L569 58 L591 76 L607 96 L615 119 L618 142 L618 164Z%22/%3E%3Cpath d=%22M666 185 L667 210 L662 235 L651 259 L636 283 L618 305 L599 327 L577 348 L551 368 L520 384 L484 394 L446 398 L407 397 L370 394 L335 390 L301 389 L266 389 L229 389 L192 386 L155 379 L122 366 L93 349 L68 329 L46 308 L29 285 L15 260 L7 235 L4 210 L6 185 L11 160 L18 136 L28 112 L41 89 L59 67 L82 48 L110 32 L139 18 L169 5 L198 -9 L227 -24 L260 -39 L296 -51 L335 -57 L375 -55 L413 -47 L448 -33 L478 -17 L507 -0 L534 16 L560 33 L584 50 L605 70 L624 91 L639 113 L651 136 L660 160Z%22/%3E%3Cpath d=%22M712 183 L712 212 L702 239 L684 265 L662 289 L639 311 L616 333 L592 355 L564 375 L531 391 L495 403 L455 410 L416 412 L377 413 L338 413 L300 412 L262 410 L223 406 L185 399 L147 390 L110 377 L75 361 L44 342 L17 320 L-1 294 L-10 266 L-11 237 L-6 210 L-1 183 L4 158 L7 132 L11 106 L20 79 L36 54 L59 32 L88 13 L120 -3 L152 -18 L185 -32 L220 -46 L257 -59 L297 -67 L338 -70 L380 -68 L421 -61 L459 -50 L494 -36 L526 -19 L555 -1 L579 20 L601 41 L621 63 L641 84 L663 106 L684 130 L702 155Z%22/%3E%3C/svg%3E");
+  --tl-tick: var(--border-strong);
+  --tl-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+  --tl-card-radius: 0px;
+  --tl-card-ratio: 1 / 1;
+}
+:root[data-character="gallery"] {
+  --tl-card-radius: 18px;
+  --tl-card-ratio: 4 / 5;
+}
+:root[data-corners="sharp"][data-character="ledger"] { --tl-card-radius: 0px; }
+
+/* ---- Contour motif: decorative, aria-hidden, sits behind content ---- */
+.tl-contour { position: relative; isolation: isolate; }
+.tl-contour::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--accent-light); opacity: .13;
+  -webkit-mask: var(--tl-contour) center / cover no-repeat; mask: var(--tl-contour) center / cover no-repeat;
+}
+:root[data-preset="daylight"] .tl-contour::before { background: var(--accent-deep); opacity: .16; }
+
+/* ---- Numbered scale-bar marker: "01 ──┬──┬──┬── Gear" ---- */
+.tl-marker { display: flex; align-items: center; gap: .85rem; margin: 0 0 1.1rem; font-family: var(--tl-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tl-marker__n { color: var(--accent-light); font-variant-numeric: tabular-nums; }
+.tl-marker__rule { flex: 0 0 clamp(64px, 12vw, 160px); height: 7px; border-inline: 1px solid var(--tl-tick);
+  background: repeating-linear-gradient(90deg, var(--tl-tick) 0 1px, transparent 1px 16px) center / 100% 5px no-repeat; position: relative; }
+.tl-marker__rule::after { content: ""; position: absolute; inset-inline: 0; top: 3px; border-top: 1px solid var(--tl-tick); }
+.tl-marker__label { color: var(--text); }
+:root[data-character="gallery"] .tl-marker { font-family: var(--font-body); letter-spacing: .02em; text-transform: none; font-size: 13px; }
+:root[data-character="gallery"] .tl-marker__n { display: none; }
+:root[data-character="gallery"] .tl-marker__rule { flex-basis: 28px; height: auto; border: 0; border-top: 2px solid var(--accent); background: none; }
+:root[data-character="gallery"] .tl-marker__rule::after { display: none; }
+
+/* ---- Ledger rows: label ··· value (verified specs only) ---- */
+.ledger { margin: 0; display: grid; }
+.ledger__row { display: flex; align-items: baseline; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--border); }
+.ledger__row dt { flex: 0 0 auto; font-family: var(--font-display); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.ledger__row::after { content: ""; order: 1; flex: 1 1 1rem; min-width: 1rem; border-bottom: 1px dotted var(--tl-tick); transform: translateY(-3px); }
+.ledger__row dd { order: 2; margin: 0; text-align: end; font-variant-numeric: tabular-nums; color: var(--text); font-size: 14px; }
+@media (max-width: 749px) { .ledger__row::after { display: none; } .ledger__row { justify-content: space-between; } }
+
+/* ---- Product card: character-driven ---- */
+.pcard__media { aspect-ratio: var(--tl-card-ratio); border-radius: var(--tl-card-radius); }
+.pcard--ratio-portrait .pcard__media { aspect-ratio: 4 / 5; }
+.pcard--ratio-landscape .pcard__media { aspect-ratio: 4 / 3; }
+.pcard__spec { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.pcard__spec span { font-family: var(--font-display); font-size: 10px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-light); margin-inline-end: .35em; }
+.pcard__price, .price { font-variant-numeric: tabular-nums; }
+:root[data-character="ledger"] .pcard { border-top: 2px solid var(--text); }
+:root[data-character="ledger"] .pcard__body { padding-inline: 0; }
+:root[data-character="ledger"] .product-grid > * { box-shadow: none; background: transparent; }
+:root[data-character="gallery"] .pcard__spec li:nth-child(n+2) { display: none; }
+:root[data-character="gallery"] .pcard__body { padding-inline: 2px; }
+:root[data-character="gallery"] .product-grid > * { box-shadow: none; background: transparent; }
+.pcard__compare { display: inline-flex; align-items: center; gap: .5rem; margin-top: 10px; font-size: 12px; color: var(--muted); cursor: pointer; min-height: 32px; }
+.pcard__compare input { width: 18px; height: 18px; accent-color: var(--accent); }
+.pcard__compare.is-checked { color: var(--text); }
+.pcard__compare input:disabled + span { opacity: .5; }
+
+/* ---- Compare tray + dialog ---- */
+.compare-tray { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; background: var(--surface-2); border-top: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); padding-block: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.compare-tray[hidden] { display: none; }
+.compare-tray__inner { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.compare-tray__title { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: 13px; }
+.compare-tray__items { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; flex: 1 1 auto; overflow-x: auto; }
+.compare-tray__items li { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; white-space: nowrap; }
+.compare-tray__items img { width: 36px; height: 36px; object-fit: cover; }
+.compare-tray__items button { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; min-width: 28px; min-height: 28px; }
+.compare-tray__count { font-size: 12px; color: var(--muted); }
+@media (max-width: 749px) { .compare-tray { bottom: calc(56px + env(safe-area-inset-bottom)); padding-bottom: 10px; } .compare-tray__title { display: none; } }
+.compare-dialog { width: min(980px, 94vw); max-height: 88vh; padding: 0; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
+.compare-dialog::backdrop { background: rgba(0,0,0,.6); }
+.compare-dialog__head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+.compare-dialog__close { background: none; border: 0; color: inherit; cursor: pointer; width: 44px; height: 44px; }
+.compare-dialog__scroll { overflow: auto; max-height: calc(88vh - 70px); }
+.compare-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 14px; }
+.compare-table th, .compare-table td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table thead th a { display: grid; gap: 8px; font-family: var(--font-body); font-weight: 600; }
+.compare-table thead img { width: 96px; height: 96px; object-fit: cover; }
+.compare-table tbody th { font-family: var(--font-display); font-size: 12px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); font-weight: 500; position: sticky; inset-inline-start: 0; background: var(--surface); }
+.compare-table td { font-variant-numeric: tabular-nums; }
+.compare-dialog__note { padding: 14px 20px; color: var(--muted); font-size: 13px; }

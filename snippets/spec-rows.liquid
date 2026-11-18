@@ -1,0 +1,82 @@
+{%- comment -%}
+  Verified spec rows for outdoor gear. Never invents values.
+
+  Source order:
+    1. Merchant-defined metafield rows from settings.spec_metafields
+       (one per line: "Label|namespace.key").
+    2. Real facts already on the product: option values (colour, size...),
+       product type. Used only when the merchant has not mapped metafields.
+
+  Usage:
+    {% render 'spec-rows', product: product, format: 'line', limit: 2 %}
+    {% render 'spec-rows', product: product, format: 'ledger' %}
+    {% render 'spec-rows', product: product, format: 'data' %}   (JSON for Compare)
+
+  Empty output means there is nothing verified to show: callers must hide
+  their wrapper in that case.
+{%- endcomment -%}
+{%- liquid
+  assign max_rows = limit | default: 99
+  assign shown = 0
+  assign labels = ''
+  assign values = ''
+  assign sep = '§§'
+  assign defs = settings.spec_metafields | newline_to_br | split: '<br />'
+  for def in defs
+    assign parts = def | strip | split: '|'
+    if parts.size == 2
+      assign keypath = parts[1] | strip | split: '.'
+      if keypath.size == 2
+        assign mf = product.metafields[keypath[0]][keypath[1]]
+        assign mf_text = mf | metafield_text | strip
+        if mf_text != blank
+          assign labels = labels | append: parts[0] | strip | append: sep
+          assign values = values | append: mf_text | append: sep
+          assign shown = shown | plus: 1
+        endif
+      endif
+    endif
+  endfor
+
+  if shown == 0
+    if product.type != blank
+      assign labels = labels | append: 'products.spec.type' | t | append: sep
+      assign values = values | append: product.type | append: sep
+    endif
+    for option in product.options_with_values
+      if product.has_only_default_variant
+        break
+      endif
+      if option.values.size > 0
+        assign option_values = option.values | slice: 0, 4 | join: ', '
+        if option.values.size > 4
+          assign extra_count = option.values.size | minus: 4
+          assign option_values = option_values | append: ' +' | append: extra_count
+        endif
+        assign labels = labels | append: option.name | append: sep
+        assign values = values | append: option_values | append: sep
+      endif
+    endfor
+  endif
+
+  assign label_list = labels | split: sep
+  assign value_list = values | split: sep
+-%}
+{%- if label_list.size > 0 -%}
+  {%- case format -%}
+    {%- when 'data' -%}
+      [{%- for label in label_list limit: max_rows -%}[{{ label | json }},{{ value_list[forloop.index0] | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+    {%- when 'ledger' -%}
+      <dl class="ledger">
+        {%- for label in label_list limit: max_rows -%}
+          <div class="ledger__row"><dt>{{ label | escape }}</dt><dd>{{ value_list[forloop.index0] | escape }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    {%- else -%}
+      <ul class="pcard__spec">
+        {%- for label in label_list limit: max_rows -%}
+          <li><span>{{ label | escape }}</span> {{ value_list[forloop.index0] | escape }}</li>
+        {%- endfor -%}
+      </ul>
+  {%- endcase -%}
+{%- endif -%}

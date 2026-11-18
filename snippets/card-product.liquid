@@ -89,6 +89,8 @@
     {%- if collection_context and product.description != blank -%}<p class="pcard__excerpt">{{ product.description | strip_html | truncatewords: 10 }}</p>{%- endif -%}
     {%- render 'price', product: product -%}
     {%- render 'star-rating', product: product -%}
+    {%- capture spec_line -%}{%- render 'spec-rows', product: product, format: 'line', limit: 2 -%}{%- endcapture -%}
+    {%- if spec_line != blank -%}{{ spec_line }}{%- endif -%}
     {%- assign ob_check = product.tags | join: ',' -%}
     {%- if ob_check contains 'offer-' -%}
       <div class="pcard__offer-row">{%- render 'offer-badge', product: product -%}</div>
@@ -104,6 +106,17 @@
           {%- endif -%}
         {%- endfor -%}
       </div>
+    {%- endif -%}
+    {%- if settings.show_compare and collection_context -%}
+      {%- capture spec_json -%}{%- render 'spec-rows', product: product, format: 'data' -%}{%- endcapture -%}
+      <label class="pcard__compare">
+        <input type="checkbox" class="pcard__compare-input" data-compare-toggle
+          data-handle="{{ product.handle | escape }}" data-title="{{ product.title | escape }}" data-url="{{ product.url }}"
+          data-price="{{ product.price | money_without_trailing_zeros | strip_html | escape }}" data-available="{{ product.available }}"
+          data-image="{% if product.featured_image %}{{ product.featured_image | image_url: width: 160 }}{% endif %}"
+          data-specs="{{ spec_json | strip | escape }}">
+        <span>{{ 'compare.add' | t }}</span>
+      </label>
     {%- endif -%}
   </div>
 </div>
