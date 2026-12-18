@@ -198,8 +198,26 @@
   {%- endcomment -%}
   {%- style -%}
     {{ settings.font_display | font_face: font_display: 'swap' }}
+    {%- assign font_display_bold = settings.font_display | font_modify: 'weight', 'bold' -%}
+    {%- assign font_display_italic = settings.font_display | font_modify: 'style', 'italic' -%}
+    {%- assign font_display_bold_italic = font_display_bold | font_modify: 'style', 'italic' -%}
+    {{ font_display_bold | font_face: font_display: 'swap' }}
+    {{ font_display_italic | font_face: font_display: 'swap' }}
+    {{ font_display_bold_italic | font_face: font_display: 'swap' }}
     {{ settings.font_body | font_face: font_display: 'swap' }}
+    {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
+    {%- assign font_body_italic = settings.font_body | font_modify: 'style', 'italic' -%}
+    {%- assign font_body_bold_italic = font_body_bold | font_modify: 'style', 'italic' -%}
+    {{ font_body_bold | font_face: font_display: 'swap' }}
+    {{ font_body_italic | font_face: font_display: 'swap' }}
+    {{ font_body_bold_italic | font_face: font_display: 'swap' }}
     {{ settings.font_editorial | font_face: font_display: 'swap' }}
+    {%- assign font_editorial_bold = settings.font_editorial | font_modify: 'weight', 'bold' -%}
+    {%- assign font_editorial_italic = settings.font_editorial | font_modify: 'style', 'italic' -%}
+    {%- assign font_editorial_bold_italic = font_editorial_bold | font_modify: 'style', 'italic' -%}
+    {{ font_editorial_bold | font_face: font_display: 'swap' }}
+    {{ font_editorial_italic | font_face: font_display: 'swap' }}
+    {{ font_editorial_bold_italic | font_face: font_display: 'swap' }}
 
     :root {
       --font-display: {{ settings.font_display.family }}, {{ settings.font_display.fallback_families }};

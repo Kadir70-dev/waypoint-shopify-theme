@@ -137,7 +137,8 @@
     "country_label": "Country/region"
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "payment_methods": "Accepted payment methods"
   },
   "list_collections": {
     "title": "All Collections"
@@ -206,13 +207,8 @@
     "badge_bestseller": "Bestseller",
     "badge_new": "New",
     "badge_sale": "Sale",
-    "offer_20_off": "20% OFF",
-    "offer_15_off": "15% OFF",
-    "offer_10_off": "10% OFF",
-    "offer_limited": "Limited Offer",
     "offer_new": "New Arrival",
     "offer_bestseller": "Best Seller",
-    "offer_preorder": "Pre-order",
     "offer_bundle": "Bundle Deal",
     "quick_add": "Quick add",
     "quick_add_error": "Something went wrong. Try again or view the full product page.",
@@ -256,10 +252,6 @@
       "note": "Delivery schedule, charges and cancellation terms are set by the merchant's purchase-option app and shown at checkout.",
       "unavailable": "This product needs a configured purchase option before checkout is available."
     },
-    "preorder": {
-      "configured": "Purchase options configured",
-      "notice": "Pre-order checkout becomes available only after the merchant configures a compatible Shopify pre-order app and a product selling plan. This campaign does not take reservations or payments."
-    },
     "spec": {
       "type": "Type",
       "at_a_glance": "At a glance",
@@ -270,7 +262,13 @@
     "terrain": {
       "heading": "Terrain compatibility",
       "score": "{{ label }}: {{ score }} of 5"
-    }
+    },
+    "quantity_rules": {
+      "minimum": "Minimum quantity: {{ quantity }}.",
+      "increment": "Sold in multiples of {{ quantity }}.",
+      "maximum": "Maximum quantity: {{ quantity }}."
+    },
+    "offer_save": "Save {{ percent }}%"
   },
   "sections": {
     "hero": {

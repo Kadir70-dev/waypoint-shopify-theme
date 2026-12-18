@@ -1,45 +1,32 @@
 {%- comment -%}
   Usage: {% render 'offer-badge', product: product %}
-  Renders an animated premium offer badge based on product tags.
+  Renders one badge. Discounts are computed from the real compare-at price, never from a
+  tag, so the badge cannot claim a saving the price does not show.
 
-  Supported tag → display label:
-    offer-10-off    → 10% OFF
-    offer-15-off    → 15% OFF
-    offer-20-off    → 20% OFF
-    offer-limited   → Limited Offer
-    offer-new       → New Arrival
-    offer-bestseller→ Best Seller
-    offer-preorder  → Pre-order
-    offer-bundle    → Bundle Deal
+  Merchant tags: offer-new, offer-bestseller, offer-bundle.
 {%- endcomment -%}
 {%- liquid
   assign ob_text = blank
   assign ob_kind = 'discount'
-  if product.tags contains 'offer-20-off'
-    assign ob_text = 'products.offer_20_off' | t
-  elsif product.tags contains 'offer-15-off'
-    assign ob_text = 'products.offer_15_off' | t
-  elsif product.tags contains 'offer-10-off'
-    assign ob_text = 'products.offer_10_off' | t
-  elsif product.tags contains 'offer-limited'
-    assign ob_text = 'products.offer_limited' | t
-    assign ob_kind = 'limited'
+  if product.compare_at_price > product.price and product.compare_at_price > 0
+    assign ob_saved = product.compare_at_price | minus: product.price
+    assign ob_percent = ob_saved | times: 100 | divided_by: product.compare_at_price
+    if ob_percent > 0
+      assign ob_text = 'products.offer_save' | t: percent: ob_percent
+    endif
   elsif product.tags contains 'offer-new'
     assign ob_text = 'products.offer_new' | t
     assign ob_kind = 'new'
   elsif product.tags contains 'offer-bestseller'
     assign ob_text = 'products.offer_bestseller' | t
     assign ob_kind = 'bestseller'
-  elsif product.tags contains 'offer-preorder'
-    assign ob_text = 'products.offer_preorder' | t
-    assign ob_kind = 'preorder'
   elsif product.tags contains 'offer-bundle'
     assign ob_text = 'products.offer_bundle' | t
     assign ob_kind = 'bundle'
   endif
 -%}
 {%- if ob_text != blank -%}
-  <span class="offer-badge offer-badge--{{ ob_kind }}" aria-label="{{ ob_text }}">
+  <span class="offer-badge offer-badge--{{ ob_kind }}">
     <span class="offer-badge__inner">{{ ob_text }}</span>
   </span>
 {%- endif -%}

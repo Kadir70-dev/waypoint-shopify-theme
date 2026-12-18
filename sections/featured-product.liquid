@@ -27,7 +27,9 @@
           {{ section.settings.cta_label }} {{ 'general.arrow_forward' | t }}
         </a>
         {%- for block in section.blocks -%}
-          {%- if block.type == '@app' -%}
+          {%- if block.type == 'custom_liquid' -%}
+            <div {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+          {%- elsif block.type == '@app' -%}
             {%- render block -%}
           {%- endif -%}
         {%- endfor -%}
@@ -57,6 +59,7 @@
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "View Product" }
   ],
   "blocks": [
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [ { "type": "liquid", "id": "liquid", "label": "Liquid", "info": "Add app snippets or other Liquid code." } ] },
     { "type": "@app" }
   ],
   "presets": [{ "name": "Featured product" }]

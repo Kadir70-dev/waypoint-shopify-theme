@@ -28,14 +28,6 @@
             "button_label": "Refund policy"
           }
         },
-        "card-3": {
-          "type": "card",
-          "settings": {
-            "heading": "Upcoming products",
-            "text": "<p>For pre-order items, review the product dispatch estimate, payment terms and cancellation policy before ordering.</p>",
-            "button_label": "Upcoming collection"
-          }
-        },
         "card-4": {
           "type": "card",
           "settings": {
@@ -48,7 +40,6 @@
       "block_order": [
         "card-1",
         "card-2",
-        "card-3",
         "card-4"
       ]
     },

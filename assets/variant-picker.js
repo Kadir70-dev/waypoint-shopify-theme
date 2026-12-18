@@ -135,8 +135,10 @@
         var input = stepperBtn.parentElement.querySelector('[data-quantity-input]');
         if (!input) return;
         var min = parseInt(input.getAttribute('min'), 10) || 1;
+        var step = parseInt(input.getAttribute('step'), 10) || 1;
+        var max = parseInt(input.getAttribute('max'), 10) || Infinity;
         var value = parseInt(input.value, 10) || min;
-        value = stepperBtn.hasAttribute('data-quantity-decrease') ? Math.max(min, value - 1) : value + 1;
+        value = stepperBtn.hasAttribute('data-quantity-decrease') ? Math.max(min, value - step) : Math.min(max, value + step);
         input.value = value;
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }

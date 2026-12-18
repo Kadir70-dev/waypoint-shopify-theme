@@ -3,6 +3,66 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "vendor-1": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title-1": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating-1": {
+          "type": "rating",
+          "settings": {}
+        },
+        "badges-1": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price-1": {
+          "type": "price",
+          "settings": {}
+        },
+        "glance-1": {
+          "type": "glance",
+          "settings": {}
+        },
+        "promo-1": {
+          "type": "promo",
+          "settings": {}
+        },
+        "pickup-1": {
+          "type": "pickup",
+          "settings": {}
+        },
+        "variant-picker-1": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "purchase-options-1": {
+          "type": "purchase_options",
+          "settings": {}
+        },
+        "quantity-1": {
+          "type": "quantity",
+          "settings": {}
+        },
+        "gift-recipient-1": {
+          "type": "gift_recipient",
+          "settings": {}
+        },
+        "buy-buttons-1": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "shipping-note-1": {
+          "type": "shipping_note",
+          "settings": {}
+        },
+        "description-1": {
+          "type": "description",
+          "settings": {}
+        },
         "specifications-1": {
           "type": "specifications"
         },
@@ -33,6 +93,21 @@
         }
       },
       "block_order": [
+        "vendor-1",
+        "title-1",
+        "rating-1",
+        "badges-1",
+        "price-1",
+        "glance-1",
+        "promo-1",
+        "pickup-1",
+        "variant-picker-1",
+        "purchase-options-1",
+        "quantity-1",
+        "gift-recipient-1",
+        "buy-buttons-1",
+        "shipping-note-1",
+        "description-1",
         "specifications-1",
         "terrain-1",
         "buying-guide-1",

@@ -181,3 +181,22 @@
   body[data-template="product"][data-has-tabbar="true"] .sticky-atc { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   body[data-template="product"] .sticky-atc .btn { flex: 1 1 auto; max-width: 60%; }
 }
+
+/* ---- Product purchase blocks (each block is its own wrapper) ---- */
+.product-buybox { display: flex; flex-direction: column; gap: 14px; }
+.product-block:empty { display: none; }
+.product-block--buy-buttons .product-buybox__form { display: flex; flex-direction: column; gap: 10px; }
+.product-buybox__qty-note, .product-buybox__field-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.product-buybox__pickup { font-size: 13px; color: var(--muted); }
+.product-buybox__gift-recipient { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border-strong); padding: 14px; margin: 0; }
+.product-buybox__gift-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.product-custom-liquid { margin-top: 12px; }
+.product-buybox { align-items: stretch; }
+.product-block { width: 100%; min-width: 0; }
+
+/* ---- Footer legal row: payment icons (full colour, from the store's enabled payment types) ---- */
+.site-footer__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 16px 24px; }
+.site-footer__payments { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.site-footer__payment-icon { display: block; width: 38px; height: 24px; }
+.site-footer__powered { font-size: 12px; color: var(--muted); }
+.site-footer__powered a { color: inherit; }

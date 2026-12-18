@@ -1,0 +1,239 @@
+{%- comment -%}
+  One block of the main product section's purchase column.
+  Usage: {% render 'product-block', type: block.type, block: block, product: product, current_variant: current_variant, section: section, form_id: form_id %}
+  `block` is blank when the template has no purchase blocks and the default order is used.
+  The product form is rendered by the buy_buttons block only. Inputs in other blocks join it
+  with the HTML form attribute, so merchants can reorder blocks freely.
+{%- endcomment -%}
+{%- capture block_html -%}
+  {%- case type -%}
+    {%- when 'vendor' -%}
+      {%- assign vendor_text = product.type | default: product.vendor -%}
+      {%- if vendor_text != blank -%}<span class="eyebrow">{{ vendor_text | escape }}</span>{%- endif -%}
+
+    {%- when 'title' -%}
+      <h1 class="product-buybox__title">{{ product.title }}</h1>
+
+    {%- when 'rating' -%}
+      {%- render 'star-rating', product: product -%}
+
+    {%- when 'badges' -%}
+      {%- render 'offer-badge', product: product -%}
+      {%- if current_variant.available == false -%}
+        <span class="badge">{{ 'products.sold_out' | t }}</span>
+      {%- endif -%}
+
+    {%- when 'price' -%}
+      {%- render 'price', product: product, variant: current_variant -%}
+      {%- if cart.taxes_included -%}<p class="product-buybox__tax-note">{{ 'products.tax_included' | t }}</p>{%- endif -%}
+
+    {%- when 'glance' -%}
+      {%- assign glance_limit = block.settings.rows | default: 3 -%}
+      {%- capture glance -%}{%- render 'spec-rows', product: product, format: 'ledger', limit: glance_limit, fallback: false -%}{%- endcapture -%}
+      {%- if glance != blank -%}<div class="product-buybox__glance"><p class="eyebrow">{{ 'products.spec.at_a_glance' | t }}</p>{{ glance }}</div>{%- endif -%}
+
+    {%- when 'promo' -%}
+      {%- render 'promo-strip', inline: true -%}
+
+    {%- when 'pickup' -%}
+      {%- assign pickup_locations = current_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+      {%- if pickup_locations.size > 0 -%}
+        {%- assign nearest_pickup = pickup_locations.first -%}
+        <div class="product-buybox__pickup">
+          {%- if nearest_pickup.available -%}
+            <p>{{ 'products.pickup_available' | t: location: nearest_pickup.location.name }}</p>
+            {%- if nearest_pickup.pick_up_time != blank -%}<p>{{ 'products.pickup_time' | t: time: nearest_pickup.pick_up_time }}</p>{%- endif -%}
+          {%- else -%}
+            <p>{{ 'products.pickup_unavailable' | t: location: nearest_pickup.location.name }}</p>
+          {%- endif -%}
+          {%- assign other_location_count = pickup_locations.size | minus: 1 -%}
+          {%- if other_location_count == 1 -%}
+            <p>{{ 'products.pickup_other_locations_one' | t: count: other_location_count }}</p>
+          {%- elsif other_location_count > 1 -%}
+            <p>{{ 'products.pickup_other_locations_other' | t: count: other_location_count }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    {%- when 'variant_picker' -%}
+      {%- assign size_chart_block = section.blocks | where: 'type', 'size_chart' | first -%}
+      {%- assign has_size_chart = false -%}
+      {%- if size_chart_block and size_chart_block.settings.page != blank -%}
+        {%- assign has_size_chart = true -%}
+      {%- elsif size_chart_block and size_chart_block.settings.content != blank -%}
+        {%- assign has_size_chart = true -%}
+      {%- endif -%}
+      {%- unless product.has_only_default_variant -%}{%- for option in product.options_with_values -%}
+        <fieldset class="option-selector">
+          <legend class="eyebrow">
+            {{ option.name }}: <span data-option-selected-value>{{ option.selected_value }}</span>
+            {%- if has_size_chart and option.name == 'Size' -%}
+              <button type="button" class="product-size-chart__trigger" data-size-chart-trigger aria-haspopup="dialog" aria-controls="SizeChartDialog-{{ section.id }}">
+                {%- render 'icon-ruler' -%} {{ 'products.size_chart' | t }}
+              </button>
+            {%- endif -%}
+          </legend>
+          <div class="option-selector__values">
+            {%- for value in option.values -%}
+              {%- assign input_id = 'Option-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+              <input
+                type="radio"
+                id="{{ input_id }}"
+                name="option-{{ option.position }}"
+                value="{{ value | escape }}"
+                {% if value == option.selected_value %}checked{% endif %}
+                data-option-position="{{ option.position }}"
+                class="visually-hidden option-selector__input"
+              >
+              {%- if value.swatch.image -%}
+                <label for="{{ input_id }}" class="option-selector__swatch" data-option-label style="background-image:url({{ value.swatch.image | image_url: width: 64 }});background-size:cover" title="{{ value | escape }}">
+                  <span class="visually-hidden">{{ value }}<span data-unavailable-tag hidden> — {{ 'products.option_unavailable' | t }}</span></span>
+                </label>
+              {%- elsif value.swatch.color -%}
+                <label for="{{ input_id }}" class="option-selector__swatch" data-option-label style="background:{{ value.swatch.color }}" title="{{ value | escape }}">
+                  <span class="visually-hidden">{{ value }}<span data-unavailable-tag hidden> — {{ 'products.option_unavailable' | t }}</span></span>
+                </label>
+              {%- else -%}
+                <label for="{{ input_id }}" class="option-selector__pill" data-option-label>
+                  {{- value -}}
+                  <span class="visually-hidden" data-unavailable-tag hidden> — {{ 'products.option_unavailable' | t }}</span>
+                </label>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}{%- endunless -%}
+
+    {%- when 'purchase_options' -%}
+      {%- liquid
+        assign purchase_requires_plan = product.requires_selling_plan
+        if current_variant.requires_selling_plan
+          assign purchase_requires_plan = true
+        endif
+        assign purchase_allocations = current_variant.selling_plan_allocations
+      -%}
+      {%- if purchase_allocations.size > 0 -%}
+        <fieldset class="purchase-options" data-purchase-options>
+          <legend class="purchase-options__heading">{{ 'products.purchase_options.heading' | t }}</legend>
+          <div class="purchase-options__choices">
+            {%- unless purchase_requires_plan -%}
+              <label class="purchase-options__choice">
+                <input type="radio" name="selling_plan" value="" form="{{ form_id }}" checked>
+                <span class="purchase-options__name">{{ 'products.purchase_options.one_time' | t }}</span>
+                <span class="purchase-options__price">{{ current_variant.price | money }}</span>
+              </label>
+            {%- endunless -%}
+            {%- for allocation in purchase_allocations -%}
+              <label class="purchase-options__choice">
+                <input type="radio" name="selling_plan" value="{{ allocation.selling_plan.id }}" form="{{ form_id }}"{% if purchase_requires_plan and forloop.first %} checked{% endif %}>
+                <span class="purchase-options__name">{{ allocation.selling_plan.name | escape }}</span>
+                <span class="purchase-options__price">{{ allocation.price | money }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+          <p class="purchase-options__note">{{ 'products.purchase_options.note' | t }}</p>
+        </fieldset>
+      {%- elsif purchase_requires_plan -%}
+        <p class="purchase-options__unavailable" role="status">{{ 'products.purchase_options.unavailable' | t }}</p>
+      {%- endif -%}
+
+    {%- when 'quantity' -%}
+      {%- assign qty_rule = current_variant.quantity_rule -%}
+      <div class="product-buybox__quantity">
+        <label for="Quantity-{{ section.id }}" class="eyebrow">{{ 'products.quantity' | t }}</label>
+        <div class="quantity-stepper">
+          <button type="button" class="quantity-stepper__btn" data-quantity-decrease aria-label="{{ 'products.decrease_quantity' | t }}" aria-controls="Quantity-{{ section.id }}">&minus;</button>
+          <input type="number" id="Quantity-{{ section.id }}" name="quantity" form="{{ form_id }}" value="{{ qty_rule.min | default: 1 }}" min="{{ qty_rule.min | default: 1 }}"{% if qty_rule.max != blank %} max="{{ qty_rule.max }}"{% endif %} step="{{ qty_rule.increment | default: 1 }}" inputmode="numeric" data-quantity-input>
+          <button type="button" class="quantity-stepper__btn" data-quantity-increase aria-label="{{ 'products.increase_quantity' | t }}" aria-controls="Quantity-{{ section.id }}">+</button>
+        </div>
+        {%- if qty_rule.min > 1 or qty_rule.increment > 1 or qty_rule.max != blank -%}
+          <p class="product-buybox__qty-note">
+            {%- if qty_rule.min > 1 -%}{{ 'products.quantity_rules.minimum' | t: quantity: qty_rule.min }} {% endif -%}
+            {%- if qty_rule.increment > 1 -%}{{ 'products.quantity_rules.increment' | t: quantity: qty_rule.increment }} {% endif -%}
+            {%- if qty_rule.max != blank -%}{{ 'products.quantity_rules.maximum' | t: quantity: qty_rule.max }}{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+
+    {%- when 'gift_recipient' -%}
+      {%- if product.gift_card? -%}
+        <fieldset class="product-buybox__gift-recipient">
+          <label class="product-buybox__gift-toggle">
+            <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true" form="{{ form_id }}" data-gift-card-recipient-checkbox>
+            {{ 'gift_card.recipient.checkbox_label' | t }}
+          </label>
+          <div class="buybox-field">
+            <label for="GiftCardRecipientEmail-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.email_label' | t }}</label>
+            <input type="email" id="GiftCardRecipientEmail-{{ section.id }}" name="properties[Recipient email]" form="{{ form_id }}">
+          </div>
+          <div class="buybox-field">
+            <label for="GiftCardRecipientName-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.name_label' | t }}</label>
+            <input type="text" id="GiftCardRecipientName-{{ section.id }}" name="properties[Recipient name]" form="{{ form_id }}">
+          </div>
+          <div class="buybox-field">
+            <label for="GiftCardRecipientMessage-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.message_label' | t }}</label>
+            <textarea id="GiftCardRecipientMessage-{{ section.id }}" name="properties[Message]" rows="2" form="{{ form_id }}"></textarea>
+          </div>
+          <div class="buybox-field">
+            <label for="GiftCardRecipientSendOn-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.send_on_label' | t }}</label>
+            <input type="date" id="GiftCardRecipientSendOn-{{ section.id }}" name="properties[Send on]" form="{{ form_id }}">
+            <span class="muted product-buybox__field-note">{{ 'gift_card.recipient.send_on_info' | t }}</span>
+          </div>
+        </fieldset>
+      {%- endif -%}
+
+    {%- when 'buy_buttons' -%}
+      {%- liquid
+        assign purchase_requires_plan = product.requires_selling_plan
+        if current_variant.requires_selling_plan
+          assign purchase_requires_plan = true
+        endif
+        assign purchase_ready = current_variant.available
+        if purchase_requires_plan and current_variant.selling_plan_allocations.size == 0
+          assign purchase_ready = false
+        endif
+        assign show_dynamic = block.settings.show_dynamic_checkout
+        if block == blank
+          assign show_dynamic = true
+        endif
+      -%}
+      {%- form 'product', product, class: 'product-buybox__form', id: form_id, data-cart-add-form: true -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-product-form-variant-id>
+        <button
+          type="submit"
+          class="btn btn-primary btn-block"
+          data-product-form-submit
+          data-label-add="{{ 'products.add_to_cart' | t }}"
+          data-label-sold-out="{{ 'products.sold_out' | t }}"
+          data-label-adding="{{ 'products.adding' | t }}"
+          data-label-added="{{ 'products.added' | t }}"
+          {% unless purchase_ready %}disabled{% endunless %}
+        >
+          {%- if purchase_ready -%}
+            {{ 'products.add_to_cart' | t }} {{ 'general.arrow_forward' | t }}
+          {%- else -%}
+            {{ 'products.sold_out' | t }}
+          {%- endif -%}
+        </button>
+        {%- comment -%}Accelerated checkout does not support gift card recipient validation or selling plans.{%- endcomment -%}
+        {%- if show_dynamic and product.gift_card? == false and product.selling_plan_groups.size == 0 -%}
+          {{ form | payment_button }}
+        {%- endif -%}
+        {{ form | payment_terms }}
+      {%- endform -%}
+
+    {%- when 'shipping_note' -%}
+      {%- if settings.show_free_shipping_bar -%}
+        {%- assign free_shipping_amount = settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros -%}
+        <p class="product-buybox__shipping-note">{{ 'products.free_shipping_over' | t: amount: free_shipping_amount }}</p>
+      {%- endif -%}
+
+    {%- when 'description' -%}
+      {%- if product.description != blank -%}
+        <div class="product-buybox__description rte">{{ product.description }}</div>
+      {%- endif -%}
+  {%- endcase -%}
+{%- endcapture -%}
+{%- if block_html contains '<' -%}
+  <div class="product-block product-block--{{ type | replace: '_', '-' }}" {{ block.shopify_attributes }}>{{ block_html }}</div>
+{%- endif -%}

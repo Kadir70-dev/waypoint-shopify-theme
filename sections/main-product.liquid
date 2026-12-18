@@ -197,6 +197,8 @@
             <div class="product-accordions" {{ block.shopify_attributes }}>
               {%- render 'accordion', title: block.settings.title, content: block.settings.content -%}
             </div>
+          {%- when 'custom_liquid' -%}
+            <div class="product-custom-liquid" {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
           {%- when '@app' -%}
             {%- render block -%}
         {%- endcase -%}
@@ -500,6 +502,22 @@
   "settings": [
   ],
   "blocks": [
+    { "type": "vendor", "name": "Product type", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows the product type, or the vendor when no type is set." } ] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "rating", "name": "Rating", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows a rating when a reviews app stores one in the reviews.rating product metafield." } ] },
+    { "type": "badges", "name": "Badges", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows offer and sold out badges based on product tags and availability." } ] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "glance", "name": "Key specifications", "limit": 1, "settings": [ { "type": "range", "id": "rows", "label": "Rows to show", "min": 1, "max": 6, "step": 1, "default": 3 } ] },
+    { "type": "promo", "name": "Promotion", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows the promotion set in theme settings." } ] },
+    { "type": "pickup", "name": "Pickup availability", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows local pickup status when the store has pickup locations." } ] },
+    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
+    { "type": "purchase_options", "name": "Purchase options", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows selling plans such as subscriptions when the product has them." } ] },
+    { "type": "quantity", "name": "Quantity selector", "limit": 1, "settings": [] },
+    { "type": "gift_recipient", "name": "Gift card recipient", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows recipient fields for gift card products only." } ] },
+    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [ { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true, "info": "Uses the payment methods available in your store." } ] },
+    { "type": "shipping_note", "name": "Shipping note", "limit": 1, "settings": [ { "type": "paragraph", "content": "Shows the free shipping message set in theme settings." } ] },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [] },
+    { "type": "custom_liquid", "name": "Custom Liquid", "settings": [ { "type": "liquid", "id": "liquid", "label": "Liquid", "info": "Add app snippets or other Liquid code." } ] },
     {
       "type": "specifications",
       "name": "Specifications",
@@ -557,11 +575,26 @@
     {
       "name": "Product information",
       "blocks": [
+        { "type": "vendor" },
+        { "type": "title" },
+        { "type": "rating" },
+        { "type": "badges" },
+        { "type": "price" },
+        { "type": "glance" },
+        { "type": "promo" },
+        { "type": "pickup" },
+        { "type": "variant_picker" },
+        { "type": "purchase_options" },
+        { "type": "quantity" },
+        { "type": "gift_recipient" },
+        { "type": "buy_buttons" },
+        { "type": "shipping_note" },
+        { "type": "description" },
         { "type": "specifications" },
         { "type": "terrain" },
         { "type": "accordion", "settings": { "title": "Features" } },
-        { "type": "accordion", "settings": { "title": "Materials & Care" } },
-        { "type": "accordion", "settings": { "title": "Shipping & Returns" } }
+        { "type": "accordion", "settings": { "title": "Materials and care" } },
+        { "type": "accordion", "settings": { "title": "Shipping and returns" } }
       ]
     }
   ]
