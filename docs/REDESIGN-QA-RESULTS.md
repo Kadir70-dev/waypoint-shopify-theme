@@ -27,7 +27,7 @@ Why mobile is low, from the traces:
 - Other levers not yet tried: merging the 12 render-blocking stylesheets (the audit estimates about 500 ms), and trimming hero image weight.
 
 ## Earlier invalid attempt (retracted)
-The first Lighthouse attempt reported performance 90-98 and accessibility 93. Those runs were invalid: the cookie header did not authenticate, so Lighthouse audited Shopify's `/password` page (26 DOM elements) every time. They were retracted in commit `fix` history and must not be quoted.
+The first Lighthouse attempt reported performance 90-98 and accessibility 93. Those runs were invalid: the cookie header did not authenticate, so Lighthouse audited Shopify's `/password` page (26 DOM elements) every time. They were retracted and must not be quoted.
 
 ## axe-core (WCAG 2.1 A/AA)
 0 violations on 20 page-views (home, collection, product, cart, search x desktop, mobile x both stores). One real violation was found and fixed during this run: the Daylight transparent header's tagline lost contrast after a header rule overrode the transparent state. Automated only; not a substitute for a manual screen-reader review.

@@ -58,3 +58,13 @@
 
 /* The shared .photo.brand tint filters the whole slide, text included. Contrast comes from the scrim above instead. */
 :root .hero-slider__slide.photo.brand { filter: none; }
+
+/* Narrow screens: copy sits over the middle of the photo, so use an even, stronger scrim instead of the side gradient. */
+@media (max-width: 749px) {
+  :root .hero-slider__slide::before,
+  :root[dir="rtl"] .hero-slider__slide::before {
+    background:
+      linear-gradient(0deg, rgba(18, 21, 12, .78) 0%, rgba(18, 21, 12, .55) 50%, rgba(18, 21, 12, .34) 100%),
+      linear-gradient(180deg, rgba(18, 21, 12, .5) 0%, rgba(18, 21, 12, 0) 140px);
+  }
+}

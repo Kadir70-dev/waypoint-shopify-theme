@@ -57,7 +57,9 @@
   }
 
   // ---------- hero slider ----------
-  document.querySelectorAll('[data-hero-slider]').forEach(function (slider) {
+  function initHeroSlider(slider) {
+    if (slider.hasAttribute('data-hero-ready')) return;
+    slider.setAttribute('data-hero-ready', '');
     var slides = Array.prototype.slice.call(slider.querySelectorAll('[data-hero-slide]'));
     var dots = Array.prototype.slice.call(slider.querySelectorAll('[data-hero-dot]'));
     var dotsContainer = slider.querySelector('[data-hero-dots]');
@@ -169,15 +171,16 @@
     slider.addEventListener('mouseenter', pause);
     slider.addEventListener('mouseleave', restart);
     document.addEventListener('visibilitychange', function () {
+      if (!slider.isConnected) return;
       if (document.hidden) pause();
       else restart();
     });
-    document.addEventListener('shopify:block:select', function (event) {
+    slider.addEventListener('shopify:block:select', function (event) {
       var selected = event.target && event.target.closest ? event.target.closest('[data-hero-slide]') : null;
       var index = selected ? slides.indexOf(selected) : -1;
       if (index >= 0) { pause(); show(index, false); }
     });
-    document.addEventListener('shopify:block:deselect', function () { restart(); });
+    slider.addEventListener('shopify:block:deselect', function () { restart(); });
 
     slider.classList.add('is-ready');
     show(0, false);
@@ -192,6 +195,11 @@
     // Start autoplay on load; the observer and visibility handlers still
     // pause whenever the hero is offscreen, hidden, or hovered.
     if (autoplay) activate();
+  }
+  document.querySelectorAll('[data-hero-slider]').forEach(initHeroSlider);
+  // Theme editor: re-initialise a hero that was re-rendered after a merchant edit.
+  document.addEventListener('shopify:section:load', function (event) {
+    if (event.target && event.target.querySelectorAll) event.target.querySelectorAll('[data-hero-slider]').forEach(initHeroSlider);
   });
 
   // ---------- lazy CSS background images ----------
@@ -329,4 +337,16 @@
       }
     });
   });
+
+  // ---------- theme editor ----------
+  // Product galleries, variant pickers and the collection filter bind their handlers once at load.
+  // When the editor re-renders one of those sections, reload the preview so every handler is bound again.
+  if (window.Shopify && window.Shopify.designMode) {
+    document.addEventListener('shopify:section:load', function (event) {
+      var el = event.target;
+      if (el && el.querySelector && el.querySelector('[data-product-gallery], [data-product-buybox], [data-collection-facets]')) {
+        window.location.reload();
+      }
+    });
+  }
 })();
