@@ -263,7 +263,12 @@
       "type": "Type",
       "at_a_glance": "At a glance",
       "details": "Details",
-      "best_for": "Best for"
+      "best_for": "Best for",
+      "illustrative": "Illustrative"
+    },
+    "terrain": {
+      "heading": "Terrain compatibility",
+      "score": "{{ label }}: {{ score }} of 5"
     }
   },
   "sections": {

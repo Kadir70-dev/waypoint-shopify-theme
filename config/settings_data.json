@@ -34,7 +34,7 @@
       "font_body": "inter_n4",
       "font_editorial": "playfair_display_n4",
       "type_scale": 100,
-      "corner_style": "rounded",
+      "corner_style": "sharp",
       "page_width": 1200,
       "spacing_scale": 100,
       "cart_type": "drawer",

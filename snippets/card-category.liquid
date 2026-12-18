@@ -37,7 +37,17 @@
     </span>
   </a>
 {%- else -%}
-  {%- if collection != blank -%}{%- assign category_href = link | default: collection.url -%}{%- endif -%}
+  {%- liquid
+    if collection != blank
+      assign category_href = link | default: collection.url
+      unless image
+        assign image = collection.featured_image
+        unless image
+          assign image = collection.products.first.featured_image
+        endunless
+      endunless
+    endif
+  -%}
   <a href="{{ category_href }}" class="ccard ccard--field{% unless image %} tl-contour{% endunless %}" data-reveal>
     {%- if image -%}
       {{ image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', widths: '300, 500, 700', sizes: '(min-width: 750px) 25vw, 50vw' }}

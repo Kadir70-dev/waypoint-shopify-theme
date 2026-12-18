@@ -287,15 +287,15 @@
   },
   "order": [
     "hero",
-    "demo-navigation",
     "shop-by-category",
     "latest-releases",
     "tent-showcase",
+    "performance-feature",
     "video-page-breaker",
     "journal-banner",
+    "demo-navigation",
     "newsletter",
-    "performance-feature",
-    "testimonials-marquee",
-    "trusted-by-explorers"
+    "trusted-by-explorers",
+    "testimonials-marquee"
   ]
 }

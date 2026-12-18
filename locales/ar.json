@@ -263,7 +263,12 @@
       "type": "النوع",
       "at_a_glance": "نظرة سريعة",
       "details": "التفاصيل",
-      "best_for": "الأنسب لـ"
+      "best_for": "الأنسب لـ",
+      "illustrative": "توضيحي"
+    },
+    "terrain": {
+      "heading": "ملاءمة التضاريس",
+      "score": "{{ label }}: {{ score }} من 5"
     }
   },
   "sections": {

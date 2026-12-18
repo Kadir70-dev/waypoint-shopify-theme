@@ -42,7 +42,8 @@
   if shown == 0
     for pair in product.metafields.specs
       assign pair_text = pair[1] | metafield_text | strip
-      if pair_text != blank
+      assign pair_prefix = pair[0] | slice: 0, 8
+      if pair_text != blank and pair_prefix != 'terrain_' and pair[0] != 'data_status'
         assign pair_label = pair[0] | replace: '_', ' ' | capitalize
         assign labels = labels | append: pair_label | append: sep
         assign values = values | append: pair_text | append: sep

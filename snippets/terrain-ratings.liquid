@@ -1,0 +1,31 @@
+{%- comment -%}
+  Terrain compatibility: merchant-entered ratings, never computed or invented.
+  Reads integer (1-5) metafields named specs.terrain_<name> (for example specs.terrain_alpine = 4).
+  Renders nothing when the product has none.
+
+  Usage: {% render 'terrain-ratings', product: product, heading: block.settings.heading %}
+{%- endcomment -%}
+{%- capture terrain_rows -%}
+  {%- for pair in product.metafields.specs -%}
+    {%- assign pair_prefix = pair[0] | slice: 0, 8 -%}
+    {%- if pair_prefix == 'terrain_' -%}
+      {%- assign score = pair[1].value | plus: 0 -%}
+      {%- if score > 0 -%}
+        {%- if score > 5 -%}{%- assign score = 5 -%}{%- endif -%}
+        {%- assign terrain_label = pair[0] | remove_first: 'terrain_' | replace: '_', ' ' | capitalize -%}
+        <li class="terrain__row">
+          <span class="terrain__label">{{ terrain_label | escape }}</span>
+          <span class="terrain__bar" role="img" aria-label="{{ 'products.terrain.score' | t: label: terrain_label, score: score }}">
+            {%- for n in (1..5) -%}<i class="terrain__seg{% if n <= score %} is-on{% endif %}"></i>{%- endfor -%}
+          </span>
+        </li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if terrain_rows contains 'terrain__row' -%}
+  <div class="terrain">
+    <h3 class="terrain__heading">{%- if heading != blank -%}{{ heading | escape }}{%- else -%}{{ 'products.terrain.heading' | t }}{%- endif -%}</h3>
+    <ul class="terrain__list" role="list">{{ terrain_rows }}</ul>
+  </div>
+{%- endif -%}

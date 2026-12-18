@@ -170,8 +170,14 @@
               <div class="product-specs" {{ block.shopify_attributes }}>
                 <div class="tl-marker"><span class="tl-marker__n" aria-hidden="true"></span><i class="tl-marker__rule" aria-hidden="true"></i><span class="tl-marker__label">{{ 'products.specifications' | t }}</span></div>
                 {{ spec_ledger }}
+                {%- assign spec_status = product.metafields.specs.data_status | metafield_text -%}
+                {%- if spec_status != blank -%}<p class="product-specs__status"><span>{{ 'products.spec.illustrative' | t }}</span> {{ spec_status | escape }}</p>{%- endif -%}
               </div>
             {%- endif -%}
+          {%- when 'terrain' -%}
+            <div class="product-terrain" {{ block.shopify_attributes }}>
+              {%- render 'terrain-ratings', product: product, heading: block.settings.heading -%}
+            </div>
           {%- when 'buying_guide' -%}
             {%- assign guide_in_box = block.settings.in_the_box -%}
             {%- if block.settings.best_for != blank or block.settings.less_ideal_for != blank or block.settings.pairs_with != blank or guide_in_box != blank -%}
@@ -502,6 +508,15 @@
       ]
     },
     {
+      "type": "terrain",
+      "name": "Terrain compatibility",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shows merchant-entered ratings from product metafields named specs.terrain_<name> (whole numbers 1 to 5). Nothing is shown for products without them." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Terrain compatibility" }
+      ]
+    },
+    {
       "type": "buying_guide",
       "name": "Buying guide",
       "limit": 1,
@@ -543,6 +558,7 @@
       "name": "Product information",
       "blocks": [
         { "type": "specifications" },
+        { "type": "terrain" },
         { "type": "accordion", "settings": { "title": "Features" } },
         { "type": "accordion", "settings": { "title": "Materials & Care" } },
         { "type": "accordion", "settings": { "title": "Shipping & Returns" } }

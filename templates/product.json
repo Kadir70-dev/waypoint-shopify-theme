@@ -26,10 +26,15 @@
         },
         "buying-guide-1": {
           "type": "buying_guide"
+        },
+        "terrain-1": {
+          "type": "terrain",
+          "settings": {}
         }
       },
       "block_order": [
         "specifications-1",
+        "terrain-1",
         "buying-guide-1",
         "accordion-1",
         "accordion-2",
