@@ -22,6 +22,10 @@
           {
             "value": "daylight",
             "label": "t:settings.colors.preset.daylight"
+          },
+          {
+            "value": "paper",
+            "label": "t:settings.colors.preset.paper"
           }
         ],
         "default": "dark"

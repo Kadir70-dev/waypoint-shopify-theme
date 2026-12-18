@@ -25,7 +25,7 @@
     (function (html) {
       html.classList.add('js');
       html.classList.add('motion-detected');
-      {%- if settings.show_scheme_toggle -%}
+      {%- if settings.show_scheme_toggle and settings.color_preset != 'paper' -%}
       try {
         var savedScheme = localStorage.getItem('waypoint-scheme');
         if (savedScheme === 'dark' || savedScheme === 'daylight') html.setAttribute('data-preset', savedScheme);

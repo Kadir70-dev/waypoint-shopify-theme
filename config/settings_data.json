@@ -28,9 +28,9 @@
       "show_compare": true
     },
     "Cairnfield": {
-      "color_preset": "dark",
+      "color_preset": "paper",
       "accent_color": "#A88A5A",
-      "font_display": "oswald_n7",
+      "font_display": "cormorant_n6",
       "font_body": "inter_n4",
       "font_editorial": "playfair_display_n4",
       "type_scale": 100,

@@ -1,0 +1,58 @@
+/* Cairnfield hero — left-weighted editorial composition. Selectors carry a :root prefix because component-motion.css is also linked by later sections and would otherwise win on source order. */
+:root /* =====================================================================
+   Hero — left-weighted editorial composition. Scrim is a directional
+   gradient (text side only) so the photograph stays visible.
+   ===================================================================== */
+.hero-slider { min-height: clamp(600px, calc(100svh - 96px), 860px); }
+:root .hero-slider__slide { align-items: center; }
+:root .hero-slider__slide::before {
+  background:
+    linear-gradient(90deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .34) 42%, rgba(18, 21, 12, 0) 72%),
+    linear-gradient(0deg, rgba(18, 21, 12, .55) 0%, rgba(18, 21, 12, 0) 34%);
+}
+:root[dir="rtl"] .hero-slider__slide::before {
+  background:
+    linear-gradient(270deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .34) 42%, rgba(18, 21, 12, 0) 72%),
+    linear-gradient(0deg, rgba(18, 21, 12, .55) 0%, rgba(18, 21, 12, 0) 34%);
+}
+:root .hero-slider__content { align-self: center; max-width: min(640px, 100%); padding: 32px 20px 150px; gap: 16px; }
+:root .hero-slider__eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255, 255, 255, .92);
+}
+:root .hero-slider__eyebrow::before { content: ""; flex: 0 0 34px; height: 1px; background: currentColor; }
+:root .hero-slider__heading {
+  margin: 0; color: #fff; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -.012em; text-transform: none; text-wrap: balance;
+}
+:root .hero-slider__body { margin: 0; max-width: 34ch; color: rgba(255, 255, 255, .94); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.5; }
+:root .hero-slider__cta { align-self: flex-start; margin-top: 8px; display: inline-flex; align-items: center; gap: 18px; background: var(--cta-on-image-bg); color: var(--cta-on-image-text); }
+:root .hero-slider__cta:hover { background: var(--cta-on-image-hover); }
+:root .hero-slider__cta-arrow svg { width: 20px; height: 20px; display: block; }
+:root[dir="rtl"] .hero-slider__cta-arrow svg { transform: scaleX(-1); }
+
+:root .hero-slider__strip {
+  position: absolute; inset-inline: 20px; bottom: 28px; z-index: 2; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 14px 28px; color: #fff;
+}
+:root .hero-slider__strip-item { display: flex; align-items: center; gap: 12px; }
+:root .hero-slider__strip-item + .hero-slider__strip-item { padding-inline-start: 28px; border-inline-start: 1px solid rgba(255, 255, 255, .4); }
+:root .hero-slider__strip-icon svg { width: 30px; height: 30px; display: block; }
+:root .hero-slider__strip-text { font-size: 14px; line-height: 1.25; max-width: 12ch; }
+:root .hero-slider__controls { inset-inline: auto 20px; bottom: 30px; }
+@media (max-width: 749px) {
+  :root .hero-slider__strip { gap: 10px 18px; bottom: 64px; }
+  :root .hero-slider__strip-item + .hero-slider__strip-item { padding-inline-start: 18px; }
+  :root .hero-slider__strip-icon svg { width: 24px; height: 24px; }
+  :root .hero-slider__strip-text { font-size: 12px; }
+  :root .hero-slider__controls { inset-inline: 20px auto; bottom: 24px; }
+}
+@media (min-width: 750px) {
+  :root .hero-slider__content { padding: 56px 56px 150px; }
+  :root .hero-slider__strip { inset-inline: 56px; bottom: 40px; }
+  :root .hero-slider__controls { inset-inline: auto 56px; bottom: 44px; }
+}
+
+/* The shared .photo.brand tint filters the whole slide, text included. Contrast comes from the scrim above instead. */
+:root .hero-slider__slide.photo.brand { filter: none; }

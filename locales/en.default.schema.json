@@ -5,7 +5,8 @@
       "preset": {
         "label": "Preset",
         "dark": "Waypoint — Dark (default)",
-        "daylight": "Waypoint — Daylight (light)"
+        "daylight": "Waypoint — Daylight (light)",
+        "paper": "Expedition paper (olive header)"
       },
       "accent": {
         "label": "Accent color",

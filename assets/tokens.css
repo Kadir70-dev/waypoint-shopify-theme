@@ -103,6 +103,11 @@
   --ratio-editorial-featured: 16 / 10;
   --ratio-editorial-hero: 16 / 9;
 
+  /* header / footer bar colours; presets with a distinct chrome (paper) override */
+  --chrome-bg: var(--bg);
+  --chrome-fg: var(--text);
+  --font-label: var(--font-display);
+
   color-scheme: dark;
 }
 
@@ -136,6 +141,44 @@
   --selection-bg: rgba(122, 92, 46, .22);
   --glass-bg: rgba(242, 238, 230, .76);
   --glass-border: rgba(24, 32, 28, .08);
+
+  color-scheme: light;
+}
+
+/* Paper (Expedition editorial) preset — warm paper surfaces, deep olive chrome
+   and CTAs, serif display. Contrast: text on --bg 12.6:1, muted 6.0:1,
+   accent-light (olive) 7.4:1, chrome-fg on chrome-bg 11.3:1. */
+:root[data-preset="paper"] {
+  --bg: #F4F1EA;
+  --surface: #FAF8F3;
+  --surface-2: #EFEBE1;
+  --surface-3: #E6E0D1;
+  --border: #D9D2C2;
+  --border-strong: #BDB4A0;
+  --text: #23281D;
+  --muted: #5A5C4F;
+
+  --accent: #4A5232;
+  --accent-light: #4A5232;
+  --accent-deep: #343A22;
+  --accent-ring: rgba(74, 82, 50, .28);
+
+  --cta-bg: #3B4230;
+  --cta-text: #F4F1EA;
+  --cta-bg-hover: #2D3324;
+  --cta-on-image-bg: #3B4230;
+  --cta-on-image-text: #F4F1EA;
+  --cta-on-image-hover: #2D3324;
+
+  --chrome-bg: #333A29;
+  --chrome-fg: #F1EEE6;
+  --font-label: var(--font-body);
+
+  --shadow-elevated: 0 24px 48px rgba(35, 40, 29, .16);
+  --shadow-card-hover: 0 18px 36px rgba(35, 40, 29, .10);
+  --selection-bg: rgba(74, 82, 50, .22);
+  --glass-bg: rgba(51, 58, 41, .92);
+  --glass-border: rgba(241, 238, 230, .10);
 
   color-scheme: light;
 }

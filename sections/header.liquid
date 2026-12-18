@@ -62,7 +62,7 @@
 
     <div class="site-header__icons">
       {%- render 'language-toggle', placement: 'header' -%}
-      {%- if settings.show_scheme_toggle -%}
+      {%- if settings.show_scheme_toggle and settings.color_preset != 'paper' -%}
         <button
           class="icon-btn scheme-toggle"
           type="button"
