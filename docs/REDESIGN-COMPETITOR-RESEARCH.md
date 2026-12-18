@@ -3,14 +3,14 @@
 Two evidence levels, stated separately so one is not mistaken for the other.
 
 1. **Listing pages (16 themes), read 2026-12-18.** Feature lists and marketing copy from themes.shopify.com. Facts about what a theme claims, not how it behaves.
-2. **Live demo storefronts (20 themes), captured 2026-12-18.** Real pages opened in a browser: home on desktop (1440px) and mobile (390px), plus the first collection and product page on desktop. Screenshots are in `~/cairnfield-work/redesign/competitors/` (not committed: third-party imagery). Contact sheets: `sheet-home.png`, `sheet-product.png`. Themes captured: Broadcast, Colorblock, Craft, Crave, Dawn, Enterprise, Expanse, Horizon, Impulse, Origin, Prestige, Publisher, Refresh, Ride, Sense, Spotlight, Studio, Taste, Trade, Warehouse. Mix, Athens and Symmetry could not be reached (no public demo link found).
+2. **Live demo storefronts (20 themes), captured 2026-12-18.** Real pages opened in a browser: home on desktop (1440px) and mobile (390px), plus the first collection and product page on desktop. **Reviewed so far: the 20 desktop home pages and the product-page contact sheet only. The collection captures and the mobile captures were taken but not reviewed**, so nothing below is claimed about them. Two product captures were not product pages (Broadcast returned a 404 page, Studio returned a gift card page), leaving 18 usable product pages. Screenshots are in `~/cairnfield-work/redesign/competitors/` (not committed: third-party imagery). Contact sheets: `sheet-home.png`, `sheet-product.png`. Themes captured: Broadcast, Colorblock, Craft, Crave, Dawn, Enterprise, Expanse, Horizon, Impulse, Origin, Prestige, Publisher, Refresh, Ride, Sense, Spotlight, Studio, Taste, Trade, Warehouse. Mix, Athens and Symmetry could not be reached (no public demo link found).
 
 No competitor code or assets were inspected or copied. Looking at screenshots is not a substitute for a user study; "distinct enough" is Shopify's decision, not ours.
 
 ## What the live storefronts have in common (observed)
 - **Hero:** a full-width image with overlaid or adjacent text is the default on most home pages (Dawn, Horizon, Impulse, Broadcast, Ride, Sense, Refresh, Warehouse, Enterprise). Others use a centered statement over a framed image (Craft, Studio, Publisher, Colorblock) or a product grid immediately (Spotlight).
-- **Product display:** every storefront presents products as a grid of image cards. None showed a tabular or ruled list as a primary way to browse products.
-- **Product detail:** information sits in accordions or tabs of free text. None showed structured specification rows driving the product card, or a compatibility rating.
+- **Product display (home pages):** products appear as grids of image cards where a home page shows products at all (Spotlight, Expanse, Horizon, Trade, Warehouse, Impulse). No home page showed a ruled or tabular list as the way to browse. Collection pages were not reviewed.
+- **Product detail (18 usable pages):** most put information in free-text description, accordions or tabs (Trade, Craft, Dawn, Origin, Impulse). Warehouse and Enterprise show a few key-value rows (brand, SKU, stock, price) and Expanse shows an icon list. None showed merchant-defined technical specification rows tied to filters, cards and comparison, or a compatibility rating. That is an observation about 18 pages, not about each theme's full feature set.
 - **Chrome:** a white, black or brand-colored bar with a centered or left logo. No tinted chrome band tied to a paper-like page ground.
 
 ## Where Cairnfield is conventional (said plainly)
@@ -20,8 +20,8 @@ No competitor code or assets were inspected or copied. Looking at screenshots is
 ## Where it differs structurally
 | Element | What a shopper sees | Observed in the 20 demos? |
 |---|---|---|
-| Gear ledger | A ruled, numbered table of products with a detail column and price, on the home page and as the list view on collection pages | No. All showed card grids |
-| Spec ledger on card, product and Compare | Label, dotted leader, value rows, taken only from merchant metafields or real product facts, reused on the card, the product page and a 3-product Compare dialog | No structured spec rows seen; compare tools not seen |
+| Gear ledger | A ruled, numbered table of products with a detail column and price, on the home page and as the list view on collection pages | Not on any home page reviewed; collection pages not reviewed |
+| Spec ledger on card, product and Compare | Label, dotted leader, value rows, taken only from merchant metafields or real product facts, reused on the card, the product page and a 3-product Compare dialog | Key-value rows exist on Warehouse and Enterprise (brand, SKU, stock); no merchant-defined spec ledger reused on cards and a compare dialog was seen |
 | Terrain compatibility | Five-step ratings per terrain from merchant metafields (`specs.terrain_*`), hidden when absent | No |
 | Illustrative-data flag | `specs.data_status` renders an "Illustrative" tag so demo values cannot read as claims | Not applicable elsewhere |
 | Purchase column as blocks | Vendor, title, price, key specs, options, quantity, buy buttons, shipping note, description, Custom Liquid are separate, reorderable blocks | Common requirement, not a differentiator |
