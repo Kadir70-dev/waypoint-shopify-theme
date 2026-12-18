@@ -283,11 +283,20 @@
         "contact",
         "shipping-returns"
       ]
+    },
+    "gear-ledger": {
+      "type": "gear-ledger",
+      "settings": {
+        "eyebrow": "Gear list",
+        "heading": "Everything on the list",
+        "rows": 6
+      }
     }
   },
   "order": [
     "hero",
     "shop-by-category",
+    "gear-ledger",
     "latest-releases",
     "tent-showcase",
     "performance-feature",

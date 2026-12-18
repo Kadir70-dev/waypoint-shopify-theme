@@ -123,7 +123,9 @@
     "products": "Products",
     "collections": "Collections",
     "articles": "Journal",
-    "view_all_results": "View all results for “{{ terms }}”"
+    "view_all_results": "View all results for “{{ terms }}”",
+    "type_article": "Article",
+    "type_page": "Page"
   },
   "newsletter": {
     "email_label": "Email address",
@@ -201,7 +203,10 @@
     "status_cleared": "Cart cleared",
     "status_count_one": "1 item in cart",
     "status_count_other": "%d items in cart",
-    "tax_included": "Tax included"
+    "tax_included": "Tax included",
+    "marker": "Your order",
+    "summary": "Order summary",
+    "note_label": "Order note"
   },
   "products": {
     "badge_bestseller": "Bestseller",
@@ -285,6 +290,12 @@
       "featured_story": "Featured Story",
       "read_story": "Read the Full Story",
       "article_navigation": "More stories"
+    },
+    "gear_ledger": {
+      "item": "Item",
+      "details": "Details",
+      "price": "Price",
+      "empty": "Select a collection to list its products here."
     }
   },
   "general": {

@@ -23,12 +23,15 @@
  ></div>
  <div id="CartPageContent">
   <div class="cart-page__top">
+    <div>
+      <div class="tl-marker"><span class="tl-marker__n" aria-hidden="true"></span><i class="tl-marker__rule" aria-hidden="true"></i><span class="tl-marker__label">{{ 'cart.marker' | t }}</span></div>
     <h1 class="cart-page__heading">
       {{ 'cart.heading' | t }}
       {%- if cart.item_count > 0 -%}
         ({{ cart.item_count }})
       {%- endif -%}
     </h1>
+    </div>
     <a href="{{ routes.all_products_collection_url }}" class="cart-page__continue">{{ 'cart.empty_cta' | t }} {{ 'general.arrow_forward' | t }}</a>
   </div>
 
@@ -52,23 +55,23 @@
       </div>
 
       <aside class="cart-page__summary" data-cart-summary>
-        <h2 class="cart-page__summary-heading">{{ 'cart.total' | t }}</h2>
-        <div class="cart-page__summary-row">
-          <span>{{ 'cart.subtotal' | t }} ({{ cart.item_count }})</span>
-          <span data-cart-subtotal>{{ cart.total_price | money }}</span>
-        </div>
-        {%- for discount in cart.cart_level_discount_applications -%}
-          <div class="cart-page__summary-row cart-page__summary-row--discount">
-            <span>{{ discount.title }}</span>
-            <span>&minus;{{ discount.total_allocated_amount | money }}</span>
-          </div>
-        {%- endfor -%}
+        <h2 class="cart-page__summary-heading">{{ 'cart.summary' | t }}</h2>
+        <dl class="ledger cart-ledger">
+          <div class="ledger__row"><dt>{{ 'cart.subtotal' | t }} ({{ cart.item_count }})</dt><dd data-cart-subtotal>{{ cart.original_total_price | money }}</dd></div>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="ledger__row cart-ledger__discount"><dt>{{ discount.title | escape }}</dt><dd>&minus;{{ discount.total_allocated_amount | money }}</dd></div>
+          {%- endfor -%}
+          <div class="ledger__row cart-ledger__total"><dt>{{ 'cart.total' | t }}</dt><dd data-cart-total>{{ cart.total_price | money }}</dd></div>
+        </dl>
         {%- if cart.taxes_included -%}<p class="cart-page__shipping-note">{{ 'cart.tax_included' | t }}</p>{%- endif -%}
         <p class="cart-page__shipping-note">{{ 'cart.shipping_at_checkout' | t }}</p>
-        <div class="cart-page__summary-row cart-page__summary-row--total">
-          <span>{{ 'cart.total' | t }}</span>
-          <span data-cart-total>{{ cart.total_price | money }}</span>
-        </div>
+
+        {%- if section.settings.show_cart_note -%}
+          <div class="cart-page__note">
+            <label for="CartNote-{{ section.id }}" class="eyebrow">{{ 'cart.note_label' | t }}</label>
+            <textarea id="CartNote-{{ section.id }}" name="note" rows="3" autocomplete="off">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
 
         <button type="submit" name="checkout" class="btn btn-primary btn-block cart-page__checkout">
           {{ 'cart.checkout' | t }} {{ 'general.arrow_forward' | t }}
@@ -106,7 +109,11 @@
 
 <style>
   .cart-page__top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-top: 24px; margin-bottom: 20px; }
-  .cart-page__heading { font-size: 26px; }
+  .cart-page__heading { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 500; line-height: 1.05; text-transform: none; letter-spacing: -.01em; }
+  .cart-ledger .cart-ledger__total dt, .cart-ledger .cart-ledger__total dd { font-size: 18px; font-weight: 600; }
+  .cart-ledger .cart-ledger__discount dd { color: var(--accent-light); }
+  .cart-page__note { display: flex; flex-direction: column; gap: 6px; }
+  .cart-page__note textarea { width: 100%; resize: vertical; padding: 10px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font: inherit; }
   .cart-page__continue { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .cart-page__continue:hover { color: var(--text); }
 
@@ -130,7 +137,7 @@
   .cart-page__clear { border-color: transparent; color: var(--muted); padding-inline: 0; }
   .cart-page__clear:hover { color: var(--text); }
 
-  .cart-page__summary { background: var(--surface-2); border: 1px solid var(--border); padding: 24px; align-self: flex-start; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .cart-page__summary { background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--text); padding: 24px; align-self: flex-start; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
   .cart-page__summary-heading { font-size: 16px; }
   .cart-page__summary-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
   .cart-page__summary-row--total { color: var(--text); font-size: 16px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 2px; }
@@ -150,6 +157,9 @@
 
 {% schema %}
 {
-  "name": "Cart"
+  "name": "Cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_cart_note", "label": "Show cart note", "default": true, "info": "Lets customers add a note to the order." }
+  ]
 }
 {% endschema %}

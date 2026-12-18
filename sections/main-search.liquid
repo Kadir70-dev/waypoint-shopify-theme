@@ -22,7 +22,7 @@
           placeholder="{{ 'search.placeholder' | t }}"
           autocomplete="off"
         >
-        <input type="hidden" name="type" value="product">
+        <input type="hidden" name="type" value="product,page,article">
         <button type="submit" class="icon-btn" aria-label="{{ 'accessibility.search' | t }}">{%- render 'icon-search' -%}</button>
       </form>
     </div>
@@ -61,7 +61,7 @@
                 {%- render 'chip-filter', label: value.label, url: value.url_to_remove -%}
               {%- endfor -%}
             {%- endfor -%}
-            <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product" class="filter-chips__clear">{{ 'collection.clear_all' | t }}</a>
+            <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product,page,article" class="filter-chips__clear">{{ 'collection.clear_all' | t }}</a>
           </div>
         {%- endif -%}
 
@@ -75,13 +75,33 @@
           </div>
         {%- else -%}
           {%- paginate search.results by section.settings.results_per_page -%}
-            <div class="product-grid" data-density="{{ settings.grid_density }}" data-context="collection">
-              {%- for result in search.results -%}
-                {%- if result.object_type == 'product' -%}
-                  {%- render 'card-product', product: result -%}
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
+            {%- assign product_results = search.results | where: 'object_type', 'product' -%}
+            {%- if product_results.size > 0 -%}
+              <div class="product-grid" data-density="{{ settings.grid_density }}" data-context="collection">
+                {%- for result in search.results -%}
+                  {%- if result.object_type == 'product' -%}
+                    {%- render 'card-product', product: result -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            {%- assign other_results = search.results | where: 'object_type', 'product' | size -%}
+            {%- if other_results < search.results.size -%}
+              <ul class="search-results-list" role="list">
+                {%- for result in search.results -%}
+                  {%- unless result.object_type == 'product' -%}
+                    <li class="search-results-list__item">
+                      <a href="{{ result.url }}" class="search-results-list__link">
+                        <span class="search-results-list__type">{%- if result.object_type == 'article' -%}{{ 'search.type_article' | t }}{%- else -%}{{ 'search.type_page' | t }}{%- endif -%}</span>
+                        <span class="search-results-list__title">{{ result.title }}</span>
+                        {%- assign result_text = result.excerpt_or_content | default: result.content -%}
+                        {%- if result_text != blank -%}<span class="search-results-list__excerpt">{{ result_text | strip_html | truncatewords: 24 }}</span>{%- endif -%}
+                      </a>
+                    </li>
+                  {%- endunless -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
             {%- render 'pagination', paginate: paginate -%}
           {%- endpaginate -%}
         {%- endif -%}
@@ -96,7 +116,7 @@
       <div class="mobile-filter-drawer__top">
         <span class="eyebrow" style="font-size:13px;color:var(--text)">{{ 'collection.filters' | t }}</span>
         {%- if has_active_filters -%}
-          <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product" class="mobile-filter-drawer__clear">{{ 'collection.clear_all' | t }}</a>
+          <a href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&amp;type=product,page,article" class="mobile-filter-drawer__clear">{{ 'collection.clear_all' | t }}</a>
         {%- endif -%}
         <button type="button" class="icon-btn" data-overlay-close aria-label="{{ 'accessibility.close' | t }}">{%- render 'icon-close' -%}</button>
       </div>

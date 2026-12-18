@@ -123,7 +123,9 @@
     "products": "المنتجات",
     "collections": "المجموعات",
     "articles": "المجلة",
-    "view_all_results": "عرض كل النتائج لـ «{{ terms }}»"
+    "view_all_results": "عرض كل النتائج لـ «{{ terms }}»",
+    "type_article": "مقال",
+    "type_page": "صفحة"
   },
   "newsletter": {
     "email_label": "البريد الإلكتروني",
@@ -201,7 +203,10 @@
     "status_cleared": "تم إفراغ السلة",
     "status_count_one": "عنصر واحد في السلة",
     "status_count_other": "%d عناصر في السلة",
-    "tax_included": "الضريبة مشمولة"
+    "tax_included": "الضريبة مشمولة",
+    "marker": "طلبك",
+    "summary": "ملخص الطلب",
+    "note_label": "ملاحظة الطلب"
   },
   "products": {
     "badge_bestseller": "الأكثر مبيعاً",
@@ -285,6 +290,12 @@
       "featured_story": "قصة مميزة",
       "read_story": "اقرأ القصة كاملة",
       "article_navigation": "المزيد من القصص"
+    },
+    "gear_ledger": {
+      "item": "المنتج",
+      "details": "التفاصيل",
+      "price": "السعر",
+      "empty": "اختر مجموعة لعرض منتجاتها هنا."
     }
   },
   "general": {

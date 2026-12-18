@@ -1,0 +1,37 @@
+/* Gear ledger: a ruled table of products with detail columns. Used by the gear-ledger section
+   and by the collection list view in the ledger layout character. */
+.gear-ledger { border-top: 2px solid var(--text); }
+.gear-ledger__head, .gear-ledger__row {
+  display: grid; align-items: center; gap: 12px 20px;
+  grid-template-columns: 2.5ch 96px minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(7ch, auto) 24px;
+}
+.gear-ledger__head { padding: 10px 0; border-bottom: 1px solid var(--border-strong); font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); grid-template-columns: calc(2.5ch + 96px + 40px) minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(7ch, auto) 24px; }
+.gear-ledger__head > :first-child { grid-column: 1; }
+.gear-ledger__head .gear-ledger__col-specs { grid-column: 3; }
+.gear-ledger__head .gear-ledger__col-price { grid-column: 4; text-align: end; }
+.gear-ledger__row { padding: 14px 0; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; transition: background var(--dur-fast) linear; }
+.gear-ledger__row:hover, .gear-ledger__row:focus-visible { background: var(--surface-2); }
+.gear-ledger__row:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.gear-ledger__index { font-family: var(--tl-mono); font-size: 12px; color: var(--accent-light); font-variant-numeric: tabular-nums; }
+.gear-ledger__media { display: block; width: 96px; aspect-ratio: 1 / 1; background: var(--surface-3); overflow: hidden; }
+.gear-ledger__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gear-ledger__name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gear-ledger__title { font-family: var(--font-display); font-size: clamp(18px, 1.8vw, 22px); line-height: 1.15; overflow-wrap: anywhere; }
+.gear-ledger__type { font-size: 12px; color: var(--muted); }
+.gear-ledger__specs .pcard__spec { margin: 0; }
+.gear-ledger__price { text-align: end; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.gear-ledger__sold-out { font-size: 11px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--muted); }
+.gear-ledger__arrow svg { width: 18px; height: 18px; display: block; transition: transform var(--dur-base) var(--ease-out-slow); }
+.gear-ledger__row:hover .gear-ledger__arrow svg { transform: translateX(4px); }
+[dir="rtl"] .gear-ledger__arrow svg { transform: scaleX(-1); }
+[dir="rtl"] .gear-ledger__row:hover .gear-ledger__arrow svg { transform: scaleX(-1) translateX(4px); }
+.gear-ledger__empty { color: var(--muted); }
+@media (max-width: 749px) {
+  .gear-ledger__head { display: none; }
+  .gear-ledger__row { grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: "media name price" "media specs specs"; gap: 6px 14px; align-items: start; }
+  .gear-ledger__index, .gear-ledger__arrow { display: none; }
+  .gear-ledger__media { grid-area: media; width: 72px; }
+  .gear-ledger__name { grid-area: name; }
+  .gear-ledger__price { grid-area: price; }
+  .gear-ledger__specs { grid-area: specs; }
+}
