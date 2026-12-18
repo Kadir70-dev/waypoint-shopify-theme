@@ -160,7 +160,8 @@
     "show_results_other": "Show {{ count }} Results",
     "view_label": "Collection view",
     "grid_view": "Grid view",
-    "list_view": "List view"
+    "list_view": "List view",
+    "eyebrow": "Collection"
   },
   "pagination": {
     "label": "Pagination",

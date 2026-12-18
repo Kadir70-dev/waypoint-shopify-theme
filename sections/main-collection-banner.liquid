@@ -6,8 +6,9 @@
     {%- assign banner_bg_position = banner_focal_point.x | append: '% ' | append: banner_focal_point.y | append: '%' -%}
   {%- endif -%}
 {%- endif -%}
-<div class="collection-banner collection-page-banner{% if collection.image %} photo brand{% endif %}" data-reveal {% if collection.image %}style="--bg-mobile:url({{ banner_mobile_url }});--bg-desktop:url({{ banner_desktop_url }}){% if banner_bg_position %};--bg-position:{{ banner_bg_position }}{% endif %}"{% endif %}>
+<div class="collection-banner collection-page-banner{% if collection.image %} photo brand collection-banner--photo{% else %} collection-banner--plain tl-contour{% endif %}" data-reveal {% if collection.image %}style="--bg-mobile:url({{ banner_mobile_url }});--bg-desktop:url({{ banner_desktop_url }}){% if banner_bg_position %};--bg-position:{{ banner_bg_position }}{% endif %}"{% endif %}>
   <div class="collection-banner__content">
+    <span class="collection-banner__eyebrow">{{ 'collection.eyebrow' | t }}</span>
     <h1>{{ collection.title }}</h1>
     {%- if collection.description != blank -%}
       <div class="collection-banner__description">{{ collection.description }}</div>
@@ -18,40 +19,35 @@
 <style>
   #shopify-section-{{ section.id }} .collection-banner {
     position: relative;
-    min-height: 220px;
+    min-height: 240px;
     display: flex;
     align-items: flex-end;
     background-image: var(--bg-mobile, none);
+    background-size: cover;
+    background-position: var(--bg-position, center);
   }
   @media (min-width: 750px) {
-    #shopify-section-{{ section.id }} .collection-banner { background-image: var(--bg-desktop, none); }
+    #shopify-section-{{ section.id }} .collection-banner { background-image: var(--bg-desktop, none); min-height: 340px; align-items: center; }
   }
-  #shopify-section-{{ section.id }} .collection-banner::before {
+  #shopify-section-{{ section.id }} .collection-banner--photo { filter: none; }
+  #shopify-section-{{ section.id }} .collection-banner--photo::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .1) 55%);
+    background: linear-gradient(90deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .3) 50%, rgba(18, 21, 12, 0) 80%), linear-gradient(0deg, rgba(18, 21, 12, .45) 0%, rgba(18, 21, 12, 0) 40%);
   }
-  #shopify-section-{{ section.id }} .collection-banner__content {
-    position: relative;
-    z-index: 1;
-    padding: 28px;
-    max-width: 640px;
-    color: #fff;
+  :root[dir="rtl"] #shopify-section-{{ section.id }} .collection-banner--photo::before {
+    background: linear-gradient(270deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .3) 50%, rgba(18, 21, 12, 0) 80%), linear-gradient(0deg, rgba(18, 21, 12, .45) 0%, rgba(18, 21, 12, 0) 40%);
   }
-  #shopify-section-{{ section.id }} .collection-banner__content h1 {
-    font-size: clamp(24px, 4vw, 34px);
-    color: #fff;
-  }
-  #shopify-section-{{ section.id }} .collection-banner__description {
-    color: #ddd;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-top: 10px;
-  }
+  #shopify-section-{{ section.id }} .collection-banner--plain { background-color: var(--surface-2); border-bottom: 1px solid var(--border); min-height: 200px; }
+  #shopify-section-{{ section.id }} .collection-banner__content { position: relative; z-index: 1; padding: 28px 20px; max-width: 640px; color: var(--text); }
+  #shopify-section-{{ section.id }} .collection-banner--photo .collection-banner__content { color: #fff; }
+  #shopify-section-{{ section.id }} .collection-banner__eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+  #shopify-section-{{ section.id }} .collection-banner__eyebrow::before { content: ""; flex: 0 0 34px; height: 1px; background: currentColor; }
+  #shopify-section-{{ section.id }} .collection-banner__content h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.05; font-weight: 500; text-transform: none; letter-spacing: -.01em; color: inherit; }
+  #shopify-section-{{ section.id }} .collection-banner__description { color: inherit; opacity: .92; font-size: 16px; line-height: 1.6; margin-top: 14px; max-width: 52ch; }
   @media (min-width: 750px) {
-    #shopify-section-{{ section.id }} .collection-banner { min-height: 300px; }
-    #shopify-section-{{ section.id }} .collection-banner__content { padding: 48px; }
+    #shopify-section-{{ section.id }} .collection-banner__content { padding: 48px 56px; }
   }
 </style>
 

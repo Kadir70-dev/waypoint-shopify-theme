@@ -160,7 +160,8 @@
     "show_results_other": "عرض {{ count }} نتائج",
     "view_label": "طريقة عرض المجموعة",
     "grid_view": "عرض شبكي",
-    "list_view": "عرض قائمة"
+    "list_view": "عرض قائمة",
+    "eyebrow": "المجموعة"
   },
   "pagination": {
     "label": "ترقيم الصفحات",
