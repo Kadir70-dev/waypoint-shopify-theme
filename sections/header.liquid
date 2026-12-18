@@ -259,17 +259,11 @@
       {{ 'navigation.journal' | t }}
     </a>
   {%- endif -%}
-  {%- if shop.customer_accounts_enabled -%}
-    <span class="mobile-tabbar__item">
-      <shopify-account menu="customer-account-main-menu"></shopify-account>
-      {{ 'navigation.account' | t }}
-    </span>
-  {%- else -%}
-    <a href="{{ routes.account_url }}" class="mobile-tabbar__item">
-      {%- render 'icon-account' -%}
-      {{ 'navigation.account' | t }}
-    </a>
-  {%- endif -%}
+  {%- comment -%}The account component lives in the header on every screen size; the tab bar uses a plain link so the component is mounted once.{%- endcomment -%}
+  <a href="{{ routes.account_url }}" class="mobile-tabbar__item">
+    {%- render 'icon-account' -%}
+    {{ 'navigation.account' | t }}
+  </a>
 </nav>
 
 {% schema %}

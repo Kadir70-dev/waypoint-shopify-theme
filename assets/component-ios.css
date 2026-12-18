@@ -79,10 +79,9 @@ body { -webkit-text-size-adjust: 100%; }
 :root[data-corners="rounded"] .shopify-payment-button__button,
 :root[data-corners="rounded"] .shopify-payment-button__button--unbranded { border-radius: var(--radius-pill) !important; overflow: hidden; }
 
-/* Phone header: the tab bar already carries Account, so drop it from the top bar
-   to keep search, language, scheme and cart all visible at 390px. */
+/* Phone header: the account component stays visible (Theme Store requirement). The plain account link
+   used when new customer accounts are off is dropped because the tab bar already carries it. */
 @media (max-width: 749px) {
-  .site-header__icons > .icon-btn:has(shopify-account),
   .site-header__icons > a.icon-btn[href*="/account"] { display: none; }
   .site-header__logo small { display: none; }
 }

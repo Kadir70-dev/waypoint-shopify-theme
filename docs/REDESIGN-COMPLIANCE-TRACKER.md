@@ -37,7 +37,7 @@ Branch `redesign/distinctive-outdoor-system`. Status: Verified / Failed / Pendin
 | Gate | Status | Evidence |
 |---|---|---|
 | Theme Check | Verified (latest run) | 0 offenses, 214 files, after milestone 2 plus collection banner. Re-run after each change. |
-| Lighthouse avg perf >= 60, a11y >= 90 | Pending (earlier figures retracted) | The first Lighthouse runs audited Shopify's password page, not the theme. Re-measurement in progress. |
+| Lighthouse avg perf >= 60, a11y >= 90 | Verified (measured, valid runs) | Mobile perf avg 63 on both presets (page range 55-68), desktop 96-97, accessibility 97-100. Owner target 90+ mobile performance NOT met; see `docs/REDESIGN-QA-RESULTS.md`. |
 | axe-core | Verified (automated only) | 0 violations, 20 page-views after fixing one header-contrast regression. |
 | Browsers | Partly | Chromium, Firefox and WebKit engines pass the functional script. Edge, Samsung Internet, real Safari, in-app webviews, real devices, manual screen reader: not run. |
 | Smoke E2E | Verified (44/44) | Both stores, desktop and mobile, incl. variant selection and price change. Not covered: sold-out, localization, theme editor. |
