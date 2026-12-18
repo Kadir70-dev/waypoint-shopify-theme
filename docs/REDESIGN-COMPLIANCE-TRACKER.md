@@ -37,18 +37,19 @@ Branch `redesign/distinctive-outdoor-system`. Status: Verified / Failed / Pendin
 | Gate | Status | Evidence |
 |---|---|---|
 | Theme Check | Verified (latest run) | 0 offenses, 214 files, after milestone 2 plus collection banner. Re-run after each change. |
-| Lighthouse avg perf >= 60, a11y >= 90 (home, collection, product, desktop and mobile) | Pending | Never run on this redesign. |
-| axe-core | Verified (automated only) | 0 violations, 20 page-views. |
-| Manual screen reader, real devices, Safari/Firefox/Edge, in-app webviews | Pending | Not run. |
-| Smoke E2E | Verified at 27de7c1 | 40/40. Does not cover variants, sold-out, localization, theme editor. |
+| Lighthouse avg perf >= 60, a11y >= 90 | Verified (measured) | Perf 90-98 on 12 page/device runs across both stores; a11y 93 (only failure is Shopify's injected /admin link on password-protected stores). See `docs/REDESIGN-QA-RESULTS.md`. Owner target a11y 95 not demonstrated. |
+| axe-core | Verified (automated only) | 0 violations, 20 page-views after fixing one header-contrast regression. |
+| Browsers | Partly | Chromium, Firefox and WebKit engines pass the functional script. Edge, Samsung Internet, real Safari, in-app webviews, real devices, manual screen reader: not run. |
+| Smoke E2E | Verified (44/44) | Both stores, desktop and mobile, incl. variant selection and price change. Not covered: sold-out, localization, theme editor. |
 | Theme editor testing | Pending | |
 | Demo store: realistic, complete, original copy, test gateway | Pending | Daylight: 4 of 12 products now have variants and illustrative specs. Cairnfield store: not seeded (needs owner auth). |
 | Asset licensing audit | Pending | docs/pexels, docs/third-party exist; verify. |
-| Submission ZIP + SHA-256 | Pending | Only after everything above. |
+| Submission ZIP + SHA-256 | Candidate only, not final | `~/cairnfield-release/redesign/Cairnfield-redesign-candidate.zip` built from commit e6a6b7d, SHA-256 `436c6309ec24c746acbfdd6d5bfab2b12aace84638084c6c9dd406dcf09082c9`. Passes `validate_theme_store_zip.py` (structure only). Rebuild after the remaining redesign work; do not submit this one. |
 
 ## Redesign scope (from docs/REDESIGN-AUDIT-AND-DIRECTION.md section 5)
 Done (milestones 1-2): paper/olive preset, serif display, editorial hero with feature strip (F8), tokenised header and tab bar, photo category tiles, homepage re-sequence, terrain compatibility block, single mobile bottom bar on product pages (F7), Daylight demo products with variants and illustrative specs.
-In progress: collection banner, cart, search.
+Also done: collection banner (eyebrow, serif title, directional scrim), RTL check of hero.
+Still generic: cart page and drawer, search page (use the shared tokens only, no dedicated redesign), 404/password/gift card/account templates (inherit tokens, not reviewed individually).
 Pending: typography reform beyond paper preset (F6), motion/reduced-motion review, Cairnfield-store demo data (blocked: needs owner `shopify store auth`), Lighthouse, cross-browser, final ZIP.
 
 ## Release stance
