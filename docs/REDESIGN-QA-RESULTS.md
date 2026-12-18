@@ -16,7 +16,7 @@ Two complete valid runs are shown (run 1 earlier in the session, run 2 on commit
 | Daylight | Collection | 67 / 62 | 99 | 99 / 99 | 100 | 3.8 s | 1,350 ms |
 | Daylight | Product (3 variants) | 68 / 69 | 99 | 98 / 97 | 99 | 3.8 s | 600 ms |
 
-Averages (run 2): Cairnfield mobile 65, desktop 97. Daylight mobile 62, desktop 97. Accessibility averages 98-99 on both devices. The home page on mobile is below 60 on both presets in both runs; the three-page averages are above 60.
+Averages (run 2): Cairnfield mobile 65, desktop 97. Daylight mobile 62, desktop 97. Accessibility averages 98-99 on both devices. The mobile home page is 55-60 on both presets across the two runs; the three-page averages are above 60.
 
 Against the requirement and your targets:
 - Shopify minimum (performance average 60+, accessibility average 90+): met on this setup on the three-page average; mobile performance only narrowly, and the mobile home page alone is 55-60.
