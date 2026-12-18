@@ -42,7 +42,7 @@ Branch `redesign/distinctive-outdoor-system`. Status: Verified / Failed / Pendin
 | Manual screen reader, real devices, Safari/Firefox/Edge, in-app webviews | Pending | Not run. |
 | Smoke E2E | Verified at 27de7c1 | 40/40. Does not cover variants, sold-out, localization, theme editor. |
 | Theme editor testing | Pending | |
-| Demo store: realistic, complete, original copy, test gateway | Pending | Specs and variants missing from demo products. |
+| Demo store: realistic, complete, original copy, test gateway | Pending | Daylight: 4 of 12 products now have variants and illustrative specs. Cairnfield store: not seeded (needs owner auth). |
 | Asset licensing audit | Pending | docs/pexels, docs/third-party exist; verify. |
 | Submission ZIP + SHA-256 | Pending | Only after everything above. |
 
@@ -52,4 +52,4 @@ In progress: collection banner, cart, search.
 Pending: typography reform beyond paper preset (F6), motion/reduced-motion review, Cairnfield-store demo data (blocked: needs owner `shopify store auth`), Lighthouse, cross-browser, final ZIP.
 
 ## Release stance
-Not ready for resubmission. No submission, publish or demo-store change has been made in this session.
+Not ready for resubmission. Nothing has been submitted or published. Demo-store changes so far: unpublished "Redesign preview" themes on both stores (Cairnfield 189170942061, Daylight 147405668403), and on the Daylight store four products (summit-45l-travel-pack, ridge-28l-daypack, trailnest-two-person-tent, trailsteel-water-bottle) were given variants, illustrative specs (`specs.data_status` note) and terrain ratings. Live themes untouched.
