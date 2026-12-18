@@ -110,5 +110,8 @@ See `docs/REDESIGN-QA-RESULTS.md`. In short: Theme Check 0 offenses; Playwright 
 6. **Theme editor, real devices, other browsers, screen reader**: manual testing that cannot be automated from here without an admin login.
 7. **Mobile performance 90+**: not met; trade-off and options are in the QA results.
 
+## Package
+`~/cairnfield-release/redesign/Cairnfield-1.1.0-release-candidate.zip`, built by `shopify theme package` from commit `7d314fe` with a clean working tree. SHA-256 `a02ef806367e730a9bbc2d2b3cee3662e650c7228a5d816d606129b3a7adf52d`. 252 files, `theme_version` 1.1.0. Passes `validate_theme_store_zip.py` (structure and preset parity only). It is a release candidate, not a submission: the blockers above are open and nothing has been submitted. Documentation files do not ship in the package, so later doc-only commits do not change it; any theme-code change requires a rebuild and a new checksum.
+
 ## Release stance
 Not ready to resubmit. Nothing has been submitted or published. Demo-store changes so far: unpublished "Redesign preview" themes on both stores (Cairnfield 189170942061, Daylight 147405668403) and, on the Daylight store only, variants, illustrative specs (flagged by `specs.data_status`), a sale price and sold-out states on its 12 products. Live themes untouched.
