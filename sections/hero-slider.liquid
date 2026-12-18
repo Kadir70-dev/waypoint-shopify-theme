@@ -137,8 +137,8 @@
       <div class="hero-slider__dots" data-hero-dots>
         {%- for block in section.blocks -%}
           {%- assign idx = forloop.index -%}
-          <button type="button" data-hero-dot aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'sections.hero.slide' | t }} {{ idx }}">
-            <span class="hero-slider__dot-label">{%- if idx < 10 -%}0{{ idx }}{%- else -%}{{ idx }}{%- endif -%}</span>
+          <button type="button" data-hero-dot aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'sections.hero.slide' | t }} {% if idx < 10 %}0{% endif %}{{ idx }}">
+            <span class="hero-slider__dot-label" aria-hidden="true">{%- if idx < 10 -%}0{{ idx }}{%- else -%}{{ idx }}{%- endif -%}</span>
             <span class="hero-slider__dot-progress" aria-hidden="true"></span>
           </button>
         {%- endfor -%}

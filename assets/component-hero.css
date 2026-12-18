@@ -3,19 +3,19 @@
    Hero — left-weighted editorial composition. Scrim is a directional
    gradient (text side only) so the photograph stays visible.
    ===================================================================== */
-.hero-slider { min-height: clamp(600px, calc(100svh - 96px), 860px); }
-:root .hero-slider__slide { align-items: center; }
+.hero-slider { background-color: #12150c; min-height: clamp(600px, calc(100svh - 96px), 860px); }
+:root .hero-slider__slide { align-items: center; background-color: #12150c; }
 :root .hero-slider__slide::before {
   background:
     linear-gradient(90deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .34) 42%, rgba(18, 21, 12, 0) 72%),
     linear-gradient(0deg, rgba(18, 21, 12, .55) 0%, rgba(18, 21, 12, 0) 34%),
-    linear-gradient(180deg, rgba(18, 21, 12, .6) 0%, rgba(18, 21, 12, 0) 180px);
+    linear-gradient(180deg, rgba(18, 21, 12, .78) 0%, rgba(18, 21, 12, .5) 90px, rgba(18, 21, 12, 0) 220px);
 }
 :root[dir="rtl"] .hero-slider__slide::before {
   background:
     linear-gradient(270deg, rgba(18, 21, 12, .66) 0%, rgba(18, 21, 12, .34) 42%, rgba(18, 21, 12, 0) 72%),
     linear-gradient(0deg, rgba(18, 21, 12, .55) 0%, rgba(18, 21, 12, 0) 34%),
-    linear-gradient(180deg, rgba(18, 21, 12, .6) 0%, rgba(18, 21, 12, 0) 180px);
+    linear-gradient(180deg, rgba(18, 21, 12, .78) 0%, rgba(18, 21, 12, .5) 90px, rgba(18, 21, 12, 0) 220px);
 }
 :root .hero-slider__content { align-self: center; max-width: min(640px, 100%); padding: 32px 20px 150px; gap: 16px; }
 :root .hero-slider__eyebrow {

@@ -132,6 +132,7 @@
 .icon-btn:hover { opacity: .7; }
 .icon-btn svg { width: 20px; height: 20px; flex: 0 0 20px; }
 
+.icon-btn__count[hidden] { display: none; }
 .icon-btn__count {
   position: absolute;
   top: -4px;
