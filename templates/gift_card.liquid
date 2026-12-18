@@ -75,6 +75,11 @@
         <p class="muted" style="font-size:13px">{{ 'gift_card.expires_on' | t: date: gc_expires_on }}</p>
       {%- endif -%}
 
+      {%- if gift_card.send_on -%}
+        {%- assign gc_send_on = gift_card.send_on | date: '%B %d, %Y' -%}
+        <p class="muted" style="font-size:13px">{{ 'gift_card.send_on' | t: date: gc_send_on }}</p>
+      {%- endif -%}
+
       <p style="font-size:13px"><a href="{{ gift_card.url }}">{{ 'gift_card.redeem_link' | t }}</a></p>
 
       <div class="gift-card-panel__qr" data-gift-card-qr data-identifier="{{ gift_card.qr_identifier }}" style="display:flex;justify-content:center"></div>

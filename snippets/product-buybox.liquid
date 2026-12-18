@@ -19,7 +19,7 @@
     {%- endunless -%}
   {%- endfor -%}
 {%- else -%}
-  {%- assign default_types = 'vendor,title,rating,badges,price,glance,promo,pickup,variant_picker,purchase_options,quantity,gift_recipient,buy_buttons,shipping_note,description' | split: ',' -%}
+  {%- assign default_types = 'vendor,title,rating,badges,price,glance,promo,pickup,variant_picker,purchase_options,quantity,buy_buttons,shipping_note,description' | split: ',' -%}
   {%- for default_type in default_types -%}
     {%- render 'product-block', type: default_type, block: blank, product: product, current_variant: current_variant, section: section, form_id: form_id -%}
   {%- endfor -%}

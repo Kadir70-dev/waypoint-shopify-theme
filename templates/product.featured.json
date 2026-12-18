@@ -47,10 +47,6 @@
           "type": "quantity",
           "settings": {}
         },
-        "gift-recipient-1": {
-          "type": "gift_recipient",
-          "settings": {}
-        },
         "buy-buttons-1": {
           "type": "buy_buttons",
           "settings": {}
@@ -97,7 +93,6 @@
         "variant-picker-1",
         "purchase-options-1",
         "quantity-1",
-        "gift-recipient-1",
         "buy-buttons-1",
         "shipping-note-1",
         "description-1",

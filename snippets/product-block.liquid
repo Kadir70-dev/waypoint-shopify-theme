@@ -155,33 +155,6 @@
         {%- endif -%}
       </div>
 
-    {%- when 'gift_recipient' -%}
-      {%- if product.gift_card? -%}
-        <fieldset class="product-buybox__gift-recipient">
-          <label class="product-buybox__gift-toggle">
-            <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true" form="{{ form_id }}" data-gift-card-recipient-checkbox>
-            {{ 'gift_card.recipient.checkbox_label' | t }}
-          </label>
-          <div class="buybox-field">
-            <label for="GiftCardRecipientEmail-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.email_label' | t }}</label>
-            <input type="email" id="GiftCardRecipientEmail-{{ section.id }}" name="properties[Recipient email]" form="{{ form_id }}">
-          </div>
-          <div class="buybox-field">
-            <label for="GiftCardRecipientName-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.name_label' | t }}</label>
-            <input type="text" id="GiftCardRecipientName-{{ section.id }}" name="properties[Recipient name]" form="{{ form_id }}">
-          </div>
-          <div class="buybox-field">
-            <label for="GiftCardRecipientMessage-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.message_label' | t }}</label>
-            <textarea id="GiftCardRecipientMessage-{{ section.id }}" name="properties[Message]" rows="2" form="{{ form_id }}"></textarea>
-          </div>
-          <div class="buybox-field">
-            <label for="GiftCardRecipientSendOn-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.send_on_label' | t }}</label>
-            <input type="date" id="GiftCardRecipientSendOn-{{ section.id }}" name="properties[Send on]" form="{{ form_id }}">
-            <span class="muted product-buybox__field-note">{{ 'gift_card.recipient.send_on_info' | t }}</span>
-          </div>
-        </fieldset>
-      {%- endif -%}
-
     {%- when 'buy_buttons' -%}
       {%- liquid
         assign purchase_requires_plan = product.requires_selling_plan
@@ -199,6 +172,32 @@
       -%}
       {%- form 'product', product, class: 'product-buybox__form', id: form_id, data-cart-add-form: true -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-product-form-variant-id>
+        {%- if product.gift_card? -%}
+          {%- comment -%}Recipient fields use the form object so a failed submission keeps what the customer typed.{%- endcomment -%}
+          <fieldset class="product-buybox__gift-recipient">
+            <label class="product-buybox__gift-toggle">
+              <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="true" data-gift-card-recipient-checkbox{% if form.email != blank or form.name != blank or form.message != blank %} checked{% endif %}>
+              {{ 'gift_card.recipient.checkbox_label' | t }}
+            </label>
+            <div class="buybox-field">
+              <label for="GiftCardRecipientEmail-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.email_label' | t }}</label>
+              <input type="email" id="GiftCardRecipientEmail-{{ section.id }}" name="properties[Recipient email]" value="{{ form.email }}">
+            </div>
+            <div class="buybox-field">
+              <label for="GiftCardRecipientName-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.name_label' | t }}</label>
+              <input type="text" id="GiftCardRecipientName-{{ section.id }}" name="properties[Recipient name]" value="{{ form.name }}">
+            </div>
+            <div class="buybox-field">
+              <label for="GiftCardRecipientMessage-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.message_label' | t }}</label>
+              <textarea id="GiftCardRecipientMessage-{{ section.id }}" name="properties[Message]" rows="2">{{ form.message }}</textarea>
+            </div>
+            <div class="buybox-field">
+              <label for="GiftCardRecipientSendOn-{{ section.id }}" class="eyebrow">{{ 'gift_card.recipient.send_on_label' | t }}</label>
+              <input type="date" id="GiftCardRecipientSendOn-{{ section.id }}" name="properties[Send on]" value="{{ form.send_on }}">
+              <span class="muted product-buybox__field-note">{{ 'gift_card.recipient.send_on_info' | t }}</span>
+            </div>
+          </fieldset>
+        {%- endif -%}
         <button
           type="submit"
           class="btn btn-primary btn-block"

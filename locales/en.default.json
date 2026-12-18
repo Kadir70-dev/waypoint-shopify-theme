@@ -359,7 +359,8 @@
       "send_on_info": "Leave blank to send immediately after purchase."
     },
     "apple_wallet": "Add to Apple Wallet",
-    "qr_alt": "QR code for this gift card"
+    "qr_alt": "QR code for this gift card",
+    "send_on": "Scheduled to be sent on {{ date }}."
   },
   "comments": {
     "heading": "Comments",

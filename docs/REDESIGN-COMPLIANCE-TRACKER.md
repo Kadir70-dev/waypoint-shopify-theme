@@ -1,56 +1,114 @@
 # Redesign compliance tracker
 
-Branch `redesign/distinctive-outdoor-system`. Status: Verified / Failed / Pending / N/A. Updated 2026-12-18. Requirements source: shopify.dev/docs/storefronts/themes/store/requirements (the last settings and demo-store sections were read from a summary and must be re-checked on the HTML page).
+Branch `redesign/distinctive-outdoor-system`, version 1.1.0 candidate. Status words: **Verified** (checked by running it, evidence named), **Verified (source)** (present in code, not exercised live), **Failed**, **Pending**, **N/A** (with reason). Requirements source: the full text of shopify.dev/docs/storefronts/themes/store/requirements, downloaded and read in full on 2026-12-18. Nothing here predicts Shopify's decision.
 
-## Eligibility and uniqueness
+## 1-3. Eligibility, uniqueness, design
+| Item | Status | Evidence / note |
+|---|---|---|
+| Not derived from Dawn or Horizon | Verified (code) | Original "AERA" scaffold from 2026-09-22; Dawn/Horizon appear only in docs. Shopify reviewer still decides. |
+| Fundamentally different from other themes, including our own two presets | Pending (judgment) | Structural differences and their limits: `docs/REDESIGN-COMPETITOR-RESEARCH.md` (20 live storefronts reviewed). Hero and tiles are conventional; the ledger, spec, terrain and compare system is the differentiator. |
+| No designer credits, developer links, affiliate links in theme files | Verified (source) | Only `theme_info` support and documentation URLs; no affiliate links. README links the repo (README is not a storefront file). |
+| Exclusive to the Theme Store | Pending | Owner confirmation. |
+| Consistent typography, buttons, forms across templates | Verified (visual) | Reviewed on home, collection, product, cart, search, 404 on both presets; no per-template audit of every account page. |
+| Complete, realistic demo store, no placeholder text | Partly | Daylight: 12 products with variants, sale, sold-out product and variant. Cairnfield store: not seeded (needs owner auth). Gift card product blocked (see Blockers). |
+
+## 4. Features
 | Item | Status | Evidence |
 |---|---|---|
-| Not derived from Dawn or Horizon | Verified (code) | Git history starts from an original "AERA" scaffold (2026-09-22). "Dawn"/"Horizon" appear only in docs and one copy string. Shopify reviewer still decides. |
-| Fundamentally different from other themes, including our own two presets | Pending | Field Ledger started; hero, header, homepage sequence, cart, search not redone. |
-| No designer credits, developer links, affiliate links in theme files | Pending | README links the GitHub repo; audit theme files. |
-| Distributed only via Theme Store | Pending | Owner confirmation. |
+| Sections everywhere; header and footer section groups | Verified (source) | JSON templates; `header-group.json`, `footer-group.json`. |
+| Discounts on cart (item and order level) | Verified (source) | Line-level allocations in `cart-line-item`; order-level rows in the cart ledger. Not exercised with a live discount code. |
+| Accelerated checkout on product and cart, default on | Verified (product), source (cart) | `shopify-accelerated-checkout` container renders on the product page (feature test). Buy buttons block: dynamic checkout setting defaults on. Cart: `payment_button` present in source. |
+| Faceted filtering (availability, price, type, vendor, options) | Partly | Theme renders every filter type generically (list, boolean, price range) on collection and search. Store-side filter set-up is done in Shopify's Search & Discovery and is not configured on the demo stores, so only availability and price show. Price form bug (wrong action and lost query on search) fixed. |
+| Gift card template: code, QR >= 120px, Apple Wallet, logo or shop name | Verified (source) | `templates/gift_card.liquid`: QR via Shopify-hosted `qrcode.js`, 120 x 120px; pass link when `gift_card.pass_url`. Not rendered live (needs an issued gift card). |
+| Image focal points | Verified (source) | Hero, banners and split promos read `image.presentation.focal_point`. |
+| `page_image` for social sharing; Open Graph and Twitter tags | Verified (source) | `layout/theme.liquid`. |
+| Country and currency selector, language selector | Partly | Language: header toggle and footer select; Arabic switch verified (RTL). Country: footer form exists; **not tested** because both stores have one market and the API token lacks `read_markets`. |
+| Multi-level menus | Verified (source) | Mega menu and drill-down mobile navigation. |
+| Newsletter form | Verified (source) | Home section and footer. |
+| Pickup availability | Verified (source) | `pickup` block. Needs a store with pickup locations to test. |
+| Related and complementary recommendations | Verified (source) | `product-recommendations` section, related and complementary in templates. |
+| Rich media (video, 3D) in product template, featured product, quick view | Verified (source) | Gallery handles image, video, external video, model. Featured product and quick view not re-checked. |
+| Search template and predictive search | Verified (search), source (predictive) | Search returns pages and articles as well as products (feature test). |
+| Selling plans in the cart | Verified (source) | Plan name shown in `cart-line-item`; purchase options block on the product page. No live subscription product. |
+| Shop Pay Installments banner | Verified (source) | `payment_terms` in buy buttons block and cart. |
+| Unit pricing on collection, product, cart | Verified (source) | Price snippet and cart line item. |
+| Variant images | Verified (source) | Gallery switches to the variant's image on selection. Demo variants share one image, so not visible in the demo. |
+| Follow on Shop (`login_button`) | Verified (source) | Footer. |
+| `<shopify-account>` visible in desktop and mobile header | Verified | Present in the header at 390px on both presets (screenshot); tab bar uses a plain link so it mounts once. Fixed this milestone: it was hidden on mobile. |
 
-## Required features (source audit 2026-12-18; "Verified (source)" = present in code, not yet exercised live)
+## 5. Templates, sections, blocks
 | Item | Status | Evidence |
 |---|---|---|
-| Required JSON templates (404, article, blog, cart, collection, index, list-collections, page, page.contact, password, product, search) and `gift_card.liquid` | Verified (source) | All present in `templates/`. |
-| Header/footer section groups | Verified (source) | `header-group.json`, `footer-group.json`. |
-| Custom Liquid section with `liquid` setting | Verified (source) | `sections/custom-liquid.liquid`; availability on every template Pending. |
-| App blocks in main product and featured product | Verified (source) | `@app` in both schemas. Live app-block test Pending. |
-| Accelerated checkout on product and cart | Verified (source) | `dynamic_checkout` in buybox, cart, drawer. Default-on setting Pending. |
-| Shop Pay Installments, selling plans, unit pricing | Verified (source) | `payment_terms`, `selling_plan`, `unit_price` in buybox, cart, price snippet. |
-| Pickup availability | Verified (source) | Documented in `snippets/product-buybox.liquid`. Needs a store with pickup locations to test. |
-| Follow on Shop (`login_button`), `<shopify-account>` | Verified (source) | Footer and header. |
-| Country/currency and language selectors | Verified (source) | Footer localization form, header language toggle. Currency/markets test Pending. |
-| Structured data (product, article, breadcrumb) | Verified (source) | JSON-LD in main-product, main-article, breadcrumb. |
-| Open Graph / Twitter / `page_image` | Verified (source) | `layout/theme.liquid`. |
-| Predictive search, product recommendations | Verified (source) | Sections and snippets exist; smoke covers search results only. |
-| Payment icons in full colour | Partly | Cart page only. Footer icons Pending. |
-| No `config/markets.json`, `robots.txt.liquid`, SCSS | Verified | `config/` holds only settings files; none found. |
-| No minified own CSS/JS | Verified | Mean line length < 300 for every own asset (MapLibre excluded as third party). |
-| Faceted filtering by availability, price, type, vendor, options | Pending | Admin filter configuration is store-side; earlier audit saw availability and price only. |
-| Gift card QR 120px+, Apple Wallet | Pending | Template exists; render test needs a gift card. |
-| `rel="nofollow"` on Shopify-domain links | Pending | Not found. |
-| No app-like features | Pending | Compare (client-side, 3 items) judged a native comparison aid; owner/reviewer to confirm. No wishlist, countdown or fake stock found. |
+| Required templates and config files | Verified (source) | All present. |
+| Custom Liquid section with `liquid` setting | Verified (source) | `sections/custom-liquid.liquid`. |
+| Custom Liquid block where app blocks fit | Verified | Product section and featured product section. A test template rendered the block live (output contained the product title). |
+| App blocks (`@app`) in main product and featured product | Verified (source) | In both schemas. No app installed on the demo stores, so no live app block. |
+| Main product elements as individual blocks | Verified | Vendor, title, rating, badges, price, key specs, promotion, pickup, variant picker, purchase options, quantity, gift recipient, buy buttons, shipping note, description. Block order in the live page matched the template. |
+| No `config/markets.json` | Verified | Not in the package. |
 
-## Quality gates
-| Gate | Status | Evidence |
+## 6. Lighthouse (valid runs only)
+See `docs/REDESIGN-QA-RESULTS.md` for the table, method and the retracted first attempt. Summary: desktop performance 92-99, accessibility 97-100; mobile performance 55-68 (average 63), accessibility 97-100. Shopify minimums (60 and 90) are met on average, narrowly on mobile performance. Owner target of 90+ mobile performance is **not met**; the cost is dominated by Shopify's modules for the required account component.
+
+## 7. Pages
+| Page | Status | Note |
 |---|---|---|
-| Theme Check | Verified (latest run) | 0 offenses, 214 files, after milestone 2 plus collection banner. Re-run after each change. |
-| Lighthouse avg perf >= 60, a11y >= 90 | Verified (measured, valid runs) | Mobile perf avg 63 on both presets (page range 55-68), desktop 96-97, accessibility 97-100. Owner target 90+ mobile performance NOT met; see `docs/REDESIGN-QA-RESULTS.md`. |
-| axe-core | Verified (automated only) | 0 violations, 20 page-views after fixing one header-contrast regression. |
-| Browsers | Partly | Chromium, Firefox and WebKit engines pass the functional script. Edge, Samsung Internet, real Safari, in-app webviews, real devices, manual screen reader: not run. |
-| Smoke E2E | Verified (44/44) | Both stores, desktop and mobile, incl. variant selection and price change. Not covered: sold-out, localization, theme editor. |
-| Theme editor testing | Pending | |
-| Demo store: realistic, complete, original copy, test gateway | Pending | Daylight: 4 of 12 products now have variants and illustrative specs. Cairnfield store: not seeded (needs owner auth). |
-| Asset licensing audit | Pending | docs/pexels, docs/third-party exist; verify. |
-| Submission ZIP + SHA-256 | Candidate only, not final | `~/cairnfield-release/redesign/Cairnfield-redesign-candidate.zip` built from commit e6a6b7d, SHA-256 `436c6309ec24c746acbfdd6d5bfab2b12aace84638084c6c9dd406dcf09082c9`. Passes `validate_theme_store_zip.py` (structure only). Rebuild after the remaining redesign work; do not submit this one. |
+| Product: untruncated title, price, unit price, compare-at, description, options, quantity, variants, add to cart, taxes note | Verified | Smoke and feature tests (variant change updates price, sold-out variant disables the button, compare-at price shown). |
+| Product: swatches (`swatch.image`, `swatch.color`) | Verified (source) | Any option with a swatch renders one; no swatch options on the demo catalogue. |
+| Product: gift card recipient fields | Verified (source), not rendered live | Fields sit inside the product form and read `form.email`, `form.name`, `form.message`, `form.send_on`; the gift card page shows `gift_card.send_on`. No gift card product exists to test (Blocker 3). |
+| Collection: title, description, image, grid, sort, empty message, price range, pagination, sale badge | Verified | Smoke (filter, sort), feature test (sale badge, list view). |
+| Collection list: featured image | Verified (source) | Falls back to the first product's image. |
+| Cart: line fields, total, taxes note, checkout, quantity change, empty message, cart note | Verified | Cart note persisted through the cart form (feature test). Selling plans and automatic discounts: source only. |
+| Page: title, content, contact form template | Verified (source) | `page.contact.json` and `page.contact-premium.json`. |
+| Blog and article: comments, `published_at`, `excerpt_or_content` | Verified (source) | Not exercised live. |
+| Search: no-results message, multiple object types, pagination | Verified | Feature test. |
+| 404: message and way forward | Verified | Heading, search form and home link (feature test). |
+| Gift card | Verified (source) | See features. |
+| Password page: logo or shop name, message, form | Verified (source) | `layout/password.liquid`. The theme's page cannot be exercised on a development store because Shopify serves its own password page. |
 
-## Redesign scope (from docs/REDESIGN-AUDIT-AND-DIRECTION.md section 5)
-Done (milestones 1-2): paper/olive preset, serif display, editorial hero with feature strip (F8), tokenised header and tab bar, photo category tiles, homepage re-sequence, terrain compatibility block, single mobile bottom bar on product pages (F7), Daylight demo products with variants and illustrative specs.
-Also done: collection banner (eyebrow, serif title, directional scrim), RTL check of hero.
-Still generic: cart page and drawer, search page (use the shared tokens only, no dedicated redesign), 404/password/gift card/account templates (inherit tokens, not reviewed individually).
-Pending: typography reform beyond paper preset (F6), motion/reduced-motion review, Cairnfield-store demo data (blocked: needs owner `shopify store auth`), Lighthouse, cross-browser, final ZIP.
+## 8-13. Functionality, browsers, assets, SEO, accessibility, social
+| Item | Status | Evidence |
+|---|---|---|
+| Consistent rich text styling | Verified (source) | Shared `.rte` rules and one heading scale. |
+| Scripts hosted on Shopify; no app-dependent or app-like features | Verified (source) | Removed the pre-order page, back-in-stock email form and tag-driven badge claims. Compare (3 products, client-side) is judged a native comparison aid and flagged for reviewer judgment. |
+| No fake urgency, stock or viewer counts | Verified (source) | Badges use real prices or merchant tags. |
+| Links to Shopify domains carry `rel="nofollow"` | Verified (source) | No such anchors in theme code. `powered_by_link` is Shopify-generated and unaltered. |
+| No hard-coded http or https asset URLs | Verified (source) | |
+| No SCSS, no minified own CSS or JS, no `robots.txt.liquid` | Verified | |
+| Browsers | Partly | Chromium, Firefox and WebKit engines pass the functional script at desktop and mobile viewports. Edge, Samsung Internet, real Safari releases, Instagram, Facebook and Pinterest webviews, real devices: not run. |
+| SEO metadata, structured data | Verified (source) | Product, article, breadcrumb JSON-LD. |
+| Accessibility: keyboard, focus, alt, contrast, targets, headings | Partly | axe-core: 0 violations on 20 page-views. Lighthouse accessibility 97-100. Manual screen reader and full keyboard walkthrough: not run. |
+| Social icons, Open Graph, Twitter tags | Verified (source) | |
+
+## 14-18. Settings, fonts, colors, images, naming
+| Item | Status | Evidence |
+|---|---|---|
+| Labels, American English, no ampersands, sentence case, terminology | Verified (scripted scan) | Scan of every schema label, name and info; the hits (CTA labels, ampersands in defaults, "Menu" label, "Branch Locations") were fixed. Spell check beyond these patterns: not run. |
+| `theme_info`, favicon setting, logo upload | Verified (source) | |
+| `link_list` header and footer defaults | Verified | `main-menu`, `footer`. |
+| Font picker with bold, italic, bold-italic via `font_modify` | Verified | Added; valid handle `cormorant_n6`. |
+| Color system with foreground for each background | Verified (source) | Tokens for each preset. |
+| Responsive images, lazy loading | Verified (source) | `image_tag` with widths and sizes; below-fold lazy. |
+| Theme and preset names | Verified (source) | "Cairnfield", "Daylight". Uniqueness against live Theme Store names: not searched. |
+| Preset parity and `/listings` | Verified | `validate_theme_store_zip.py` passes; listing home templates match the cleaned demo. |
+
+## 19-22. Versions, demo stores, documentation, support
+| Item | Status | Note |
+|---|---|---|
+| Version and release notes | Verified | 1.1.0 in `theme_info`; `docs/RELEASE-NOTES-1.1.0.md`. |
+| Demo stores: test gateway, no apps, authentic text | Pending | Demo copy cleaned in the preview (theme-feature text and unsupported sections removed). Payment test gateway state, the "Upcoming collection" menu link and its page still need cleanup in each store's admin. |
+| Documentation with FAQ, contact form | Pending (owner) | Support and documentation URLs exist; content review not done here. |
+
+## Quality gates and test evidence
+See `docs/REDESIGN-QA-RESULTS.md`. In short: Theme Check 0 offenses; Playwright smoke 44/44; feature tests 16/16 on Daylight (the Cairnfield store lacks the seeded catalogue, so its catalogue-dependent checks do not apply); axe 20/20 clean; Firefox and WebKit pass. Real theme editor, app blocks, Markets and currency, gift card rendering, quantity rules: not tested (see Blockers).
+
+## Blockers and open items
+1. **Cairnfield store Admin access** (OAuth, owner): `shopify store auth --store cairnfield-outdoor-demo-y0g6jech.myshopify.com --scopes read_products,write_products,read_inventory,write_inventory,read_publications,write_publications,read_files,write_files,read_content,write_content,read_markets,write_markets`. Then `python3 ~/.claude/jobs/22564a36/scripts/seed_catalogue.py cairnfield-outdoor-demo-y0g6jech.myshopify.com`.
+2. **Daylight scopes** for Markets and inventory: same command with `--store daylight-demo-f75kjfvv.myshopify.com`.
+3. **Gift card product**: gift cards must be activated by the merchant in the admin before a gift card product can be created (the API refused). Also needed to test the gift card page.
+4. **Gift card recipient fields**: now use the `form` object and the gift card page shows `gift_card.send_on`. `form.send_on` is assumed from the documented pattern and unverified until a gift card product can be tested.
+5. **Store configuration**: filters (Search & Discovery), a second market, a pickup location, the payment test gateway, and removing the "Upcoming collection" menu item.
+6. **Theme editor, real devices, other browsers, screen reader**: manual testing that cannot be automated from here without an admin login.
+7. **Mobile performance 90+**: not met; trade-off and options are in the QA results.
 
 ## Release stance
-Not ready for resubmission. Nothing has been submitted or published. Demo-store changes so far: unpublished "Redesign preview" themes on both stores (Cairnfield 189170942061, Daylight 147405668403), and on the Daylight store four products (summit-45l-travel-pack, ridge-28l-daypack, trailnest-two-person-tent, trailsteel-water-bottle) were given variants, illustrative specs (`specs.data_status` note) and terrain ratings. Live themes untouched.
+Not ready to resubmit. Nothing has been submitted or published. Demo-store changes so far: unpublished "Redesign preview" themes on both stores (Cairnfield 189170942061, Daylight 147405668403) and, on the Daylight store only, variants, illustrative specs (flagged by `specs.data_status`), a sale price and sold-out states on its 12 products. Live themes untouched.

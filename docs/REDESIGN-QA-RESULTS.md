@@ -5,19 +5,21 @@ Run 2026-12-18 against unpublished preview themes on the two demo stores (passwo
 ## Lighthouse (performance / accessibility), valid runs
 Method: one headless Chrome authenticated with the storefront password through Playwright, Lighthouse 12.8.2 attached by remote-debugging port with `--disable-storage-reset`, default mobile profile (simulated slow 4G, 4x CPU) and the desktop preset. **Each run is checked against `finalDisplayedUrl` and DOM size** so an audit of Shopify's password gate (which invalidated the first attempt, see below) cannot pass as a real result. Preview themes, hero slideshow autoplay off. Date 2026-12-18.
 
-| Store | Page | Mobile perf / a11y | Desktop perf / a11y | LCP mobile / desktop | TBT mobile |
-|---|---|---|---|---|---|
-| Cairnfield | Home | 60 / 97 | 95 / 97 | 4.7 s / 1.2 s | 690 ms |
-| Cairnfield | Collection | 66 / 99 | 99 / 100 | 3.2 s / 0.9 s | 980 ms |
-| Cairnfield | Product | 63 / 100 | 98 / 100 | 3.9 s / 0.9 s | 830 ms |
-| Daylight | Home | 55 / 97 | 92 / 97 | 4.6 s / 1.2 s | 1,210 ms |
-| Daylight | Collection | 67 / 99 | 99 / 100 | 3.8 s / 0.9 s | 780 ms |
-| Daylight | Product (3 variants) | 68 / 99 | 98 / 99 | 3.8 s / 0.8 s | 650 ms |
+Two complete valid runs are shown (run 1 earlier in the session, run 2 on commit 89de902 with both previews redeployed), because single runs on this setup vary by about 5 points.
 
-Averages: Cairnfield mobile 63, desktop 97. Daylight mobile 63, desktop 96. Accessibility averages 98-99 on both devices.
+| Store | Page | Mobile perf run 1 / run 2 | Mobile a11y | Desktop perf run 1 / run 2 | Desktop a11y | LCP mobile (run 2) | TBT mobile (run 2) |
+|---|---|---|---|---|---|---|---|
+| Cairnfield | Home | 60 / 56 | 97 | 95 / 96 | 97 | 5.3 s | 1,160 ms |
+| Cairnfield | Collection | 66 / 71 | 99 | 99 / 98 | 100 | 3.1 s | 820 ms |
+| Cairnfield | Product | 63 / 67 | 100 | 98 / 98 | 100 | 3.9 s | 660 ms |
+| Daylight | Home | 55 / 56 | 97 | 92 / 95 | 97 | 5.1 s | 1,100 ms |
+| Daylight | Collection | 67 / 62 | 99 | 99 / 99 | 100 | 3.8 s | 1,350 ms |
+| Daylight | Product (3 variants) | 68 / 69 | 99 | 98 / 97 | 99 | 3.8 s | 600 ms |
+
+Averages (run 2): Cairnfield mobile 65, desktop 97. Daylight mobile 62, desktop 97. Accessibility averages 98-99 on both devices. The home page on mobile is below 60 on both presets in both runs; the three-page averages are above 60.
 
 Against the requirement and your targets:
-- Shopify minimum (performance average 60+, accessibility average 90+): met on this setup, mobile performance only narrowly.
+- Shopify minimum (performance average 60+, accessibility average 90+): met on this setup on the three-page average; mobile performance only narrowly, and the mobile home page alone is 55-60.
 - Your targets (performance 90+, accessibility 95+): accessibility met. Desktop performance met. **Mobile performance is not met (55-68).**
 
 Why mobile is low, from the traces:
