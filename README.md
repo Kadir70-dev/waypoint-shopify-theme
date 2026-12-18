@@ -1,6 +1,6 @@
 # Waypoint — Shopify theme
 
-An editorial, performance-minded Online Store 2.0 theme using native Shopify patterns (Section Rendering API for filters, server-rendered Quick Add, native `<dialog>`/inert drawers). Optional Branch Locations mapping currently loads MapLibre GL JS from a third-party CDN when configured; verify Shopify Theme Store policy and bundle locally before declaring the package review-ready.
+An editorial, performance-minded Online Store 2.0 theme using native Shopify patterns (Section Rendering API for filters, server-rendered Quick Add, native `<dialog>`/inert drawers). Optional Branch Locations mapping uses a bundled copy of MapLibre GL JS (no external script).
 
 **Version 1.0.0** · by K70 Network Solution · Support: kadirab1999@gmail.com · Docs: https://github.com/Kadir70-dev/waypoint-shopify-theme
 
@@ -13,10 +13,10 @@ An editorial, performance-minded Online Store 2.0 theme using native Shopify pat
 Colors (dark / light "Daylight" preset, accent override), Typography (Shopify font picker), Layout, Cart, Product grid, Product page, Icons, Social links, SEO.
 
 ## Presets
-- **Cairnfield** — dark, cinematic look for outdoor, travel and technical-gear brands with strong photography.
-- **Daylight** — light version of the same layout for catalogues that need a brighter, product-first page.
+- **Cairnfield** — "Field Ledger" look for outdoor, travel and technical-gear brands: warm paper surfaces, deep olive header and buttons, serif display type, square corners, spec-forward product cards and a ledger layout.
+- **Daylight** — a different layout character (`gallery`): airy light surfaces, rounded 4:5 media and a sticky buy box for product-first catalogues.
 
-Both presets share every section; switch at any time in Theme settings → Colors.
+Both presets share every section. Colour presets are `dark`, `daylight` and `paper`; the layout character (`ledger` or `gallery`) is a separate setting, so a merchant can combine them.
 
 ## Header & mega menu
 Header and Announcement bar live in the Header group. The mega menu is built from your **Online Store → Navigation** menu: top-level items with child links open as a mega panel on desktop and a drill-down panel on mobile. Add images and promo copy to the mega-menu section blocks.

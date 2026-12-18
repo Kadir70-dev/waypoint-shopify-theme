@@ -143,8 +143,8 @@
    Chrome (header) — token-driven bar. Presets without a distinct chrome
    resolve --chrome-* to --bg/--text, so only "paper" changes visibly.
    ===================================================================== */
-.site-header { --header-fg: var(--chrome-fg); background: var(--chrome-bg); }
-.site-header--transparent[data-scrolled="true"] { background: var(--chrome-bg); --header-fg: var(--chrome-fg); }
+.site-header:not(.site-header--transparent) { --header-fg: var(--chrome-fg); background: var(--chrome-bg); }
+.site-header--transparent[data-scrolled="true"] { background: var(--chrome-bg); --header-fg: var(--chrome-fg); --header-fg-muted: var(--chrome-fg); }
 :root[data-preset="paper"] .site-header { border-bottom-color: transparent; }
 :root[data-preset="paper"] .site-header--transparent { position: relative; background: var(--chrome-bg); --header-fg: var(--chrome-fg); border-bottom-color: transparent; }
 :root[data-preset="paper"] .site-header__logo { font-family: var(--font-display); font-weight: 500; letter-spacing: .32em; }
