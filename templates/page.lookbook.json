@@ -55,54 +55,10 @@
       "settings": {
         "autoplay": true
       }
-    },
-    "demo-navigation": {
-      "type": "demo-navigation",
-      "settings": {},
-      "blocks": {
-        "about-us": {
-          "type": "page",
-          "settings": {
-            "label": "Our story"
-          }
-        },
-        "lookbook": {
-          "type": "page",
-          "settings": {
-            "label": "Lookbook"
-          }
-        },
-        "faq": {
-          "type": "page",
-          "settings": {
-            "label": "FAQ"
-          }
-        },
-        "contact": {
-          "type": "page",
-          "settings": {
-            "label": "Contact"
-          }
-        },
-        "shipping-returns": {
-          "type": "page",
-          "settings": {
-            "label": "Shipping & returns"
-          }
-        }
-      },
-      "block_order": [
-        "about-us",
-        "lookbook",
-        "faq",
-        "contact",
-        "shipping-returns"
-      ]
     }
   },
   "order": [
     "showcase",
-    "gallery",
-    "demo-navigation"
+    "gallery"
   ]
 }
