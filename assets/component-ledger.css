@@ -1,6 +1,7 @@
 /* Gear ledger: a ruled table of products with detail columns. Used by the gear-ledger section
    and by the collection list view in the ledger layout character. */
 .gear-ledger { border-top: 2px solid var(--text); }
+.gear-ledger__list { list-style: none; margin: 0; padding: 0; }
 .gear-ledger__head, .gear-ledger__row {
   display: grid; align-items: center; gap: 12px 20px;
   grid-template-columns: 2.5ch 96px minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(7ch, auto) 24px;

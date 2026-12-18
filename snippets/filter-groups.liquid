@@ -10,7 +10,25 @@
       <h2 class="eyebrow">{{ filter.label }}</h2>
       {%- case filter.type -%}
         {%- when 'price_range' -%}
-          <form method="get" action="{{ collection.url }}" class="filter-group__price">
+          {%- liquid
+            assign filter_action = collection.url
+            if search.performed
+              assign filter_action = routes.search_url
+            endif
+          -%}
+          <form method="get" action="{{ filter_action }}" class="filter-group__price">
+            {%- if search.performed -%}
+              <input type="hidden" name="q" value="{{ search.terms | escape }}">
+              <input type="hidden" name="type" value="product,page,article">
+            {%- endif -%}
+            {%- for other_filter in filters -%}
+              {%- unless other_filter.type == 'price_range' -%}
+                {%- for other_value in other_filter.active_values -%}
+                  <input type="hidden" name="{{ other_value.param_name }}" value="{{ other_value.value | escape }}">
+                {%- endfor -%}
+              {%- endunless -%}
+            {%- endfor -%}
+            {%- if collection.sort_by != blank and collection.sort_by != collection.default_sort_by -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
             <label class="visually-hidden" for="FilterPriceMin-{{ filter.param_name }}">{{ 'collection.price_min' | t }}</label>
             <input
               type="number"

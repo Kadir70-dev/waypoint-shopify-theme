@@ -311,7 +311,8 @@
     "404": {
       "title": "Page Not Found",
       "text": "The page you're looking for doesn't exist or has moved.",
-      "link": "Back to Home"
+      "link": "Back to Home",
+      "marker": "Page not found"
     },
     "scheme_toggle": {
       "to_dark": "Switch to dark mode",

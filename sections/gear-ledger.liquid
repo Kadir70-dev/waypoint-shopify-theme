@@ -21,34 +21,36 @@
   </div>
 
   {%- if source.products.size > 0 -%}
-    <div class="gear-ledger" role="table" aria-label="{{ section.settings.heading | escape }}">
-      <div class="gear-ledger__head" role="row">
-        <span role="columnheader">{{ 'sections.gear_ledger.item' | t }}</span>
-        <span role="columnheader" class="gear-ledger__col-specs">{{ 'sections.gear_ledger.details' | t }}</span>
-        <span role="columnheader" class="gear-ledger__col-price">{{ 'sections.gear_ledger.price' | t }}</span>
+    <div class="gear-ledger">
+      <div class="gear-ledger__head" aria-hidden="true">
+        <span>{{ 'sections.gear_ledger.item' | t }}</span>
+        <span class="gear-ledger__col-specs">{{ 'sections.gear_ledger.details' | t }}</span>
+        <span class="gear-ledger__col-price">{{ 'sections.gear_ledger.price' | t }}</span>
       </div>
+      <ul class="gear-ledger__list" role="list">
       {%- for product in source.products limit: row_limit -%}
-        <a href="{{ product.url }}" class="gear-ledger__row" role="row">
+        <li><a href="{{ product.url }}" class="gear-ledger__row">
           <span class="gear-ledger__index" aria-hidden="true">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
           <span class="gear-ledger__media">
             {%- if product.featured_image -%}
               {{ product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '96px', alt: product.featured_image.alt | default: product.title }}
             {%- endif -%}
           </span>
-          <span class="gear-ledger__name" role="cell">
+          <span class="gear-ledger__name">
             <span class="gear-ledger__title">{{ product.title }}</span>
             {%- if product.type != blank -%}<span class="gear-ledger__type">{{ product.type }}</span>{%- endif -%}
           </span>
-          <span class="gear-ledger__specs" role="cell">
+          <span class="gear-ledger__specs">
             {%- render 'spec-rows', product: product, format: 'line', limit: 3 -%}
           </span>
-          <span class="gear-ledger__price" role="cell">
+          <span class="gear-ledger__price">
             {%- render 'price', product: product -%}
             {%- unless product.available -%}<span class="gear-ledger__sold-out">{{ 'products.sold_out' | t }}</span>{%- endunless -%}
           </span>
           <span class="gear-ledger__arrow" aria-hidden="true">{%- render 'icon-arrow-right' -%}</span>
-        </a>
+        </a></li>
       {%- endfor -%}
+      </ul>
     </div>
   {%- elsif request.design_mode -%}
     <p class="gear-ledger__empty">{{ 'sections.gear_ledger.empty' | t }}</p>
