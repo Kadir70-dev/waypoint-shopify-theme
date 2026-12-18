@@ -95,7 +95,7 @@ See `docs/REDESIGN-QA-RESULTS.md` for the table, method and the retracted first 
 | Item | Status | Note |
 |---|---|---|
 | Version and release notes | Verified | 1.1.0 in `theme_info`; `docs/RELEASE-NOTES-1.1.0.md`. |
-| Demo stores: test gateway, no apps, authentic text | Pending | Demo copy cleaned in the preview (theme-feature text and unsupported sections removed). Payment test gateway state, the "Upcoming collection" menu link and its page still need cleanup in each store's admin. |
+| Demo stores: test gateway, no apps, authentic text | Pending | Demo copy cleaned in the preview (theme-feature text and unsupported sections removed). Daylight: "Upcoming collection" menu link and page removed, menus renamed to sentence case without ampersands (2026-12-18, Admin API). Cairnfield: the same cleanup is blocked on `shopify store auth`. Payment test gateway state still needs checking in each admin. |
 | Documentation with FAQ, contact form | Pending (owner) | Support and documentation URLs exist; content review not done here. |
 
 ## Quality gates and test evidence
@@ -106,9 +106,10 @@ See `docs/REDESIGN-QA-RESULTS.md`. In short: Theme Check 0 offenses; Playwright 
 2. **Daylight scopes** for Markets and inventory: same command with `--store daylight-demo-f75kjfvv.myshopify.com`.
 3. **Gift card product**: gift cards must be activated by the merchant in the admin before a gift card product can be created (the API refused). Also needed to test the gift card page.
 4. **Gift card recipient fields**: now use the `form` object and the gift card page shows `gift_card.send_on`. `form.send_on` is assumed from the documented pattern and unverified until a gift card product can be tested.
-5. **Store configuration**: filters (Search & Discovery), a second market, a pickup location, the payment test gateway, and removing the "Upcoming collection" menu item.
+5. **Store configuration**: filters (Search & Discovery), a second market, a pickup location, the payment test gateway, (the "Upcoming collection" cleanup is done on Daylight, pending on Cairnfield).
 6. **Theme editor, real devices, other browsers, screen reader**: manual testing that cannot be automated from here without an admin login.
-7. **Mobile performance 90+**: not met; trade-off and options are in the QA results.
+7. **Mobile performance 90+**: not met. Decision (owner): the account component stays as required. 2026-12-18 analysis of the mobile home run: about 1.4 s of script time is Shopify-injected (wpm, shop-js, perf-kit, product_model_events) and not controllable by the theme; first-party scripting is about 0.2 s. Image `sizes` are already tight. Merging the 12 render-blocking stylesheets might gain a few points and was not done (needs a build step that would add generated files). No theme code changed, so the ZIP and checksum are unchanged.
+8. **Real theme editor test**: the connected Chrome is not signed in to the Shopify admin (redirects to accounts.shopify.com). Needs the owner to sign in; not tested, not marked passed.
 
 ## Package
 `~/cairnfield-release/redesign/Cairnfield-1.1.0-release-candidate.zip`, built by `shopify theme package` from commit `7d314fe` with a clean working tree. SHA-256 `a02ef806367e730a9bbc2d2b3cee3662e650c7228a5d816d606129b3a7adf52d`. 252 files, `theme_version` 1.1.0. Passes `validate_theme_store_zip.py` (structure and preset parity only). It is a release candidate, not a submission: the blockers above are open and nothing has been submitted. Documentation files do not ship in the package, so later doc-only commits do not change it; any theme-code change requires a rebuild and a new checksum.
