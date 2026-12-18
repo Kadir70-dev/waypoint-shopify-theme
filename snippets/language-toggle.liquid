@@ -8,6 +8,7 @@
   {%- form 'localization', id: language_form_id, class: 'lang-toggle' -%}
     <span class="visually-hidden">{{ 'localization.language_label' | t }}</span>
     {%- for language in localization.available_languages -%}
+      {%- if language.iso_code == 'ar' -%}{%- assign language_short = 'عربي' -%}{%- else -%}{%- assign language_short = language.iso_code | upcase -%}{%- endif -%}
       <button
         type="submit"
         name="language_code"
@@ -15,9 +16,9 @@
         class="lang-toggle__option"
         lang="{{ language.iso_code }}"
         {% if language.iso_code == 'ar' %}dir="rtl"{% endif %}
-        aria-label="{{ 'localization.language_label' | t | escape }}: {{ language.endonym_name | escape }}"
+        aria-label="{{ language_short }}, {{ language.endonym_name | escape }}"
         {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
-      >{%- if language.iso_code == 'ar' -%}عربي{%- else -%}{{ language.iso_code | upcase }}{%- endif -%}</button>
+      >{{ language_short }}</button>
     {%- endfor -%}
   {%- endform -%}
 {%- endif -%}

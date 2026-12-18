@@ -4,7 +4,7 @@
       {%- for block in section.blocks -%}
         {%- if block.type == 'link-column' and block.settings.menu.links.size > 0 -%}
           <div {{ block.shopify_attributes }}>
-            <h3 class="eyebrow">{{ block.settings.heading }}</h3>
+            <h2 class="eyebrow">{{ block.settings.heading }}</h2>
             <ul>
               {%- for link in block.settings.menu.links -%}
                 <li><a href="{{ link.url }}">{{ link.title }}</a></li>
@@ -17,7 +17,7 @@
 
     {%- if section.settings.show_newsletter -%}
       <div class="newsletter-block">
-        <h3 class="eyebrow">{{ section.settings.newsletter_heading }}</h3>
+        <h2 class="eyebrow">{{ section.settings.newsletter_heading }}</h2>
         <p style="font-size:13px;color:var(--muted)">{{ section.settings.newsletter_text }}</p>
 
         {%- form 'customer', class: 'newsletter-form' -%}
