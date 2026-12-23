@@ -1,5 +1,30 @@
 # Redesign QA results (actual runs)
 
+## 2026-12-23 candidate status
+
+Theme source: `f9e875ef5c0031911329b54395077ef344d2106b`. The subsequent regression-test correction changes no shipping files. The local official Theme Check inspected 208 files with zero offenses. JSON validation passed for 149 files and schemas. The Shopify CLI package passed ZIP integrity and preset validation (252 files, 6,492,862 bytes, SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`).
+
+The preceding QA session reported 48 smoke passes, 16/16 feature checks per store, zero axe violations, and successful Arabic RTL rendering. Cross-browser testing reported one Shopify telemetry CORS error. These browser results were reported by that session and were not rerun in this workspace.
+
+### Latest Lighthouse results reported by the QA session
+
+The session marked these runs valid after checking the authenticated page. Only results received so far are included. Background CPU contention was observed, especially during the Cairnfield desktop home and collection runs. Repeat those pages on a quieter machine before treating their scores as stable.
+
+| Store | Page | Mobile performance / accessibility | Desktop performance / accessibility |
+|---|---|---|---|
+| Cairnfield | Home | 60 / 100 | 76 / 100 |
+| Cairnfield | Collection | 69 / 100 | 69 / 100 |
+| Cairnfield | Product | 57 / 100 | 96 / 100 |
+| Daylight | Home | 54 / 97 | Pending |
+| Daylight | Collection | Pending | Pending |
+| Daylight | Product | Pending | Pending |
+
+Cairnfield three-page averages are 62 mobile and 80.3 desktop for performance, and 100 for accessibility on both. Daylight averages remain unknown. Shopify specifies averages of at least 60 performance and 90 accessibility for both devices. These observations do not guarantee the review team's results. The owner's 90+ mobile performance target remains unmet.
+
+Shopify's Partner Dashboard confirmed the reopened listing accepted the replacement ZIP and showed both presets as Info complete. The listing remains unsubmitted.
+
+## Historical runs from 2026-12-18
+
 Run 2026-12-18 against unpublished preview themes on the two demo stores (password-protected dev stores, so Shopify injects its own elements). Tools: Lighthouse 12.8.2 (headless Chrome, simulated throttling, default mobile profile and desktop preset), axe-core 4.x through Playwright, Playwright smoke test. Scripts live outside the repo in `~/cairnfield-work/redesign/tools`.
 
 ## Lighthouse (performance / accessibility), valid runs
