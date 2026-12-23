@@ -1,5 +1,18 @@
 # Redesign compliance tracker
 
+## 2026-12-23 status
+
+- Theme code packaged from `f9e875ef5c0031911329b54395077ef344d2106b`. The follow-up change to the language regression test does not affect the ZIP.
+- Shopify Theme Check: 208 files, 0 offenses. JSON and ZIP validation passed. The replacement ZIP was uploaded to the reopened Cairnfield listing. Shopify showed **Info complete** for both presets. **Submit was not clicked.**
+- The prior QA session reported 48 smoke passes, 16/16 feature checks per store, zero axe violations and working Arabic RTL. One cross-browser error involved Shopify telemetry. These browser results were not rerun in this workspace.
+- The latest reported Lighthouse results cover all six Cairnfield device/page combinations and Daylight mobile home only. Cairnfield performance averages are 62 mobile and 80.3 desktop, with accessibility 100 on both. Daylight averages remain pending. See `REDESIGN-QA-RESULTS.md` for individual scores and limitations.
+- Remaining review checks include the complete Daylight Lighthouse results, repeat desktop measurements under lower CPU contention, and confirmation of demo checkout, current screenshots, support form delivery and other unverified items below. The 90+ mobile performance target remains unmet.
+- The public support and documentation URLs returned HTTP 200. Form delivery was not tested.
+
+## Historical tracker
+
+The following entries describe earlier work and may be superseded by the status above.
+
 Branch `redesign/distinctive-outdoor-system`, version 1.1.0 candidate. Status words: **Verified** (checked by running it, evidence named), **Verified (source)** (present in code, not exercised live), **Failed**, **Pending**, **N/A** (with reason). Requirements source: the full text of shopify.dev/docs/storefronts/themes/store/requirements, downloaded and read in full on 2026-12-18. Nothing here predicts Shopify's decision.
 
 ## 1-3. Eligibility, uniqueness, design
