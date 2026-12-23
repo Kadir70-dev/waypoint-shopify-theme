@@ -23,6 +23,8 @@ Cairnfield three-page averages are 62 mobile and 80.3 desktop for performance, a
 
 Shopify's Partner Dashboard confirmed the reopened listing accepted the replacement ZIP and showed both presets as Info complete. The listing remains unsubmitted.
 
+The listing's uniqueness description was updated to cover the gear ledger, merchant-defined specifications, terrain ratings, comparison, preset layouts and localization. The dashboard confirmed the draft was saved. Support and documentation URLs returned HTTP 200; support form delivery was not tested.
+
 ## Historical runs from 2026-12-18
 
 Run 2026-12-18 against unpublished preview themes on the two demo stores (password-protected dev stores, so Shopify injects its own elements). Tools: Lighthouse 12.8.2 (headless Chrome, simulated throttling, default mobile profile and desktop preset), axe-core 4.x through Playwright, Playwright smoke test. Scripts live outside the repo in `~/cairnfield-work/redesign/tools`.
