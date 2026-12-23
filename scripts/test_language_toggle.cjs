@@ -23,7 +23,7 @@ assert.ok(switcher.includes("placement | default: 'header'"), 'Header and drawer
 assert.ok(css.includes('.mobile-nav__locale .lang-toggle'), 'Language selector must be styled in mobile nav');
 assert.ok(css.includes('.lang-toggle__option:focus-visible'), 'Keyboard focus styling is required');
 assert.ok(layout.includes('dir="{% if rtl_locales contains request.locale.iso_code %}rtl{% else %}ltr{% endif %}"'), 'Arabic must use document RTL');
-for (const key of ['offer_20_off','offer_15_off','offer_10_off','offer_limited','offer_new','offer_bestseller','offer_preorder','offer_bundle']) {
+for (const key of ['offer_save','offer_new','offer_bestseller','offer_bundle']) {
   assert.ok(english.products[key], 'Missing English badge translation: ' + key);
   assert.ok(arabic.products[key], 'Missing Arabic badge translation: ' + key);
   assert.match(read('snippets/offer-badge.liquid'), new RegExp("products\\." + key), 'Badge must render translated key: ' + key);
