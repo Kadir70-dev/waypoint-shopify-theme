@@ -1,73 +1,48 @@
-# Cairnfield — $420 USD Theme Store submission packet
+# Cairnfield Theme Store submission packet
 
-**Prepared 2026-11-10.** This is the current submission checklist/copy for **Cairnfield**, superseding the older Waypoint-named drafts in `docs/THEME-STORE-*-SUBMISSION.md` and `docs/THEME-STORE-LISTING-DRAFT.md`.
+Updated 2026-12-23. Theme Store listing 7265 is a reopened, **unsubmitted draft**. Shopify showed Info complete for Cairnfield and Daylight. The listing description, testing instructions and optional Lookbooks tag were corrected and verified after reload. No live store theme was published.
 
-**Status: Draft materials only. NOT uploaded to the Partner Dashboard; NOT submitted, approved or live in the Shopify Theme Store.** The connected Shopify Admin API cannot edit the Partner Theme Store listing or acknowledge the legal Partner Agreement.
+## Candidate
 
-## Verified identity and pricing
+- Theme code: `f9e875ef5c0031911329b54395077ef344d2106b` on `redesign/distinctive-outdoor-system`.
+- Theme version: 1.1.0. Price in the draft: USD 420.
+- Uploaded package built in this workspace: 252 files, 6,492,862 bytes, SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`. Another local build may have a different checksum. Compare extracted theme files before treating packages as equivalent.
+- Official Theme Check: 208 files, zero offenses. JSON and package structure validation passed.
+- Theme Store exclusivity and rights to all code and assets require owner confirmation. The source repository is publicly visible; review how it is distributed before making an exclusivity attestation. No visibility change has been made.
 
-- Theme: **Cairnfield** / version **1.0.0** / author **K70 Network Solution**
-- Theme Store asking price: **$420 USD** (Shopify currently allows $100–$500 in increments of $10).
-- Presets in submission ZIP: **Cairnfield** (dark) and **Daylight** (light); each requires its own listing, functioning demo store, and marketing images.
-- Latest merged i18n/RTL changes: GitHub PR #4, main squash SHA `c42c73bce9c4ef2db1884677b38239906810a143`.
-- Theme Check / submission ZIP CI passed on the PR source. A separate, final local ZIP has been reported as validator PASS, but cannot be uploaded from this connection: the ZIP is on the developer's machine (`~/cairnfield-release/Cairnfield-1.0.0.zip`).
-- Shopify connected store: `cairnfield-outdoor-demo-y0g6jech.myshopify.com`, 12 ACTIVE demo products at last inspection; Arabic and English published. Horizon is **MAIN**, and `Cairnfield preview 42a1f2c` (theme ID `188693217389`) is **UNPUBLISHED**.
-- Support URLs from `settings_schema.json`: https://cairnfield-theme-support.vercel.app/ and https://cairnfield-theme-support.vercel.app/docs.html. Vercel production deployment is READY; **public HTTP reachability and support-form submission remain to be tested**.
+## Draft and previews
 
-## Copy for preset 1 — Cairnfield
+- [Partner listing](https://partners.shopify.com/5312540/themes/7265)
+- [Edit draft](https://themes.shopify.com/services/v2/themes/submission/edit/cairnfield)
+- Cairnfield preview: https://cairnfield-outdoor-demo-y0g6jech.myshopify.com?preview_theme_id=189170942061
+- Daylight preview: https://daylight-demo-f75kjfvv.myshopify.com?preview_theme_id=147405668403
 
-**Suggested industry:** Sports (outdoor/camping equipment)  
-**Suggested catalog tag:** Some (11–100+), conditional on a representative demo catalog  
-**Tagline (max 70 chars):** Cinematic storefronts for outdoor and adventure brands  
-**SEO description:** Cairnfield is a Shopify theme for outdoor equipment and adventure brands, combining expressive editorial imagery with clear collection browsing and detailed product pages.
+Both previews are unpublished and password protected. The draft contains the demo password. Do not put it in public documents.
 
-**Short listing introduction:** Give outdoor products a compelling place to be discovered. Cairnfield balances dramatic imagery, structured collections, and informative product presentation in an adaptable storefront.
+## Listing copy
 
-**Three highlight drafts** (replace descriptions if real demo screenshots do not match):
-1. **Cinematic storefront** — Full-width imagery and thoughtful typography introduce collections with an outdoor point of view.
-2. **Explore with confidence** — Structured product and collection layouts make essential details easier to find.
-3. **Flexible storytelling** — Reusable sections connect campaign imagery, products, and helpful brand content.
+The draft's uniqueness description explains the gear ledger, merchant-defined specifications, terrain ratings, comparison of up to three products, structural preset differences and English/Arabic RTL support. The optional locations map requires a merchant-provided MapTiler key. Only claim features that are configured and visible in the relevant demo.
 
-## Copy for preset 2 — Daylight
+The testing instructions guide reviewers through slide controls, collection filters and comparison, product variants and available data, cart, search, theme editor and the EN / عربي controls. The checkout instruction is conditional on a verified test gateway. Confirm both gateways before describing test-card behavior.
 
-**Suggested industry:** Bags (travel backpacks and everyday carry)  
-**Suggested catalog tag:** Some (11–100+), only if the second demo store matches  
-**Tagline (max 70 chars):** An airy editorial look for bags and everyday essentials  
-**SEO description:** Daylight is a light-toned Cairnfield preset for bags and travel accessories, with calm merchandising, flexible page sections, and product-focused layouts.
+## Reported QA
 
-**Short listing introduction:** Put products first in a bright, welcoming storefront. Daylight combines clear browsing paths with balanced imagery and layouts suited to bags, accessories, and everyday gear.
+See `docs/REDESIGN-QA-RESULTS.md` for the latest reported runs and limitations. Cairnfield mobile performance averaged 62. Daylight mobile averaged 55.7, below Shopify's minimum of 60. Both desktop averages after selective reruns exceeded 60. Accessibility was reported at 97–100. Raw Lighthouse reports were not available in this workspace. The 90+ mobile performance target remains unmet.
 
-**Three highlight drafts**:
-1. **Designed for discovery** — Airy collection layouts and clear hierarchy help customers explore everyday essentials.
-2. **Product detail, in focus** — Present variants, imagery, and key product information in a readable format.
-3. **Your brand's perspective** — Flexible sections connect campaigns, stories, and products.
+The external QA session reported 48 smoke passes, 16/16 feature checks per store and no axe violations. A WebKit run encountered a Shopify telemetry CORS error. Automated checks do not replace manual accessibility and device testing.
 
-## Fields that must be completed with authentic evidence
+## Before final review
 
-| Field | Cairnfield | Daylight |
-| --- | --- | --- |
-| Demo URL, password, matching preset | Existing connected store, but full client-transfer demo and test checkout **not verified** | **Second demo store missing** |
-| Desktop home screenshot, 1000×1248 or 2000×2496 | Not verified | Missing |
-| Mobile home screenshot, 750×1334 | Not verified | Missing |
-| Three 1600×1200 highlight stills, or eligible first video | Not verified | Missing |
-| Each screenshot's descriptive alt text | Write after capturing the actual image | Write after capturing the actual image |
-| Valid demo checkout (Bogus Gateway or Shopify Payments test mode) | Not verified | Not set |
-| Populated home, product, collection and accessibility/mobile tests | Not verified | Not verified |
-| Merchant docs and public support contact form | Vercel READY; public form delivery not verified | Same support, test pending |
+1. Repeat the mobile home, collection and product benchmarks on a quiet machine against authenticated, real preview pages. Retain the raw reports and record the three-page averages for each preset and device.
+2. Verify the store type meets Shopify's client-transfer demo-store requirement, that each installed demo matches its preset, and that both checkout gateways are in test mode. The connected Cairnfield store reported a Development plan; plan alone does not establish store type.
+3. Confirm collection titles and any menus that reference them. The reported names to review are Cairnfield's Accessories & Essentials and Daylight's Backpacks & Bags. Preserve handles unless a redirect is deliberately planned.
+4. Verify gift-card rendering and recipient fields, Daylight presentment currency, theme-editor and app-block behavior, and manual browser, device and screen-reader checks. Configure filters where needed.
+5. Check screenshot freshness, support form delivery, rights and Theme Store exclusivity. Review the Shopify Partner Agreement personally.
+6. Obtain the owner's explicit final approval before clicking Submit. Approval is subject to Shopify's review.
 
-**Theme review gates:** Verify structural originality (no Dawn/Horizon derivative), acceptable third-party scripts (notably MapLibre loading from an external CDN), redistributed media rights, all mandatory Theme Store functional requirements, authentic Arabic content where a bilingual demo is shown, test-mode checkout, browser QA, and Lighthouse averages on home/collection/product for **both** mobile and desktop (performance >=60, accessibility >=90). Technical ZIP validation does NOT prove approval.
+## References
 
-Do not describe a cosmetic pre-order component as a working preorder without a genuine purchase option. Do not invent product stock, delivery claims, reviews, or operating business locations.
-
-## Final Partner Dashboard steps (requires authenticated Partner account)
-
-1. Open https://partners.shopify.com/ (or the Partner Dashboard currently linked in Shopify developer docs), sign in, select **Themes → Submit a theme**.
-2. Upload the **actual final** `Cairnfield-1.0.0.zip` from the developer's machine. Verify the ZIP validator's detected theme and two preset names before proceeding. The name cannot be changed after upload.
-3. Set **theme price = 420 USD**. Populate **both** preset forms using the text above, with their **real** demo URLs, correct industries/catalog sizes, and required captures/alt text. Only claim features verified on the corresponding demo.
-4. Confirm developer support/docs URLs are public and work, and give accurate reviewer test information. Review Shopify's legal agreement yourself; **no automated legal attestation**.
-5. Submit for review only after the two functional demo stores and quality gates above pass. Shopify's Theme Store approval and publication are not guaranteed.
-
-References:
 - https://shopify.dev/docs/storefronts/themes/store/requirements
 - https://shopify.dev/docs/storefronts/themes/store/review-process/listings
 - https://shopify.dev/docs/storefronts/themes/store/review-process/submit-theme
+- https://shopify.dev/docs/storefronts/themes/tools/lighthouse-ci
