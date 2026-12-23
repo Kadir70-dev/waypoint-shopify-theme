@@ -2,28 +2,25 @@
 
 ## 2026-12-23 candidate status
 
-Theme source: `f9e875ef5c0031911329b54395077ef344d2106b`. The subsequent regression-test correction changes no shipping files. The local official Theme Check inspected 208 files with zero offenses. JSON validation passed for 149 files and schemas. The Shopify CLI package passed ZIP integrity and preset validation (252 files, 6,492,862 bytes, SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`).
+Theme source: `f9e875ef5c0031911329b54395077ef344d2106b`. Official Theme Check inspected 208 files with zero offenses. JSON validation passed for 149 files and schemas. The Shopify CLI package passed ZIP integrity and preset validation (252 files, 6,492,862 bytes, SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`). This is the ZIP uploaded to the draft.
 
-The preceding QA session reported 48 smoke passes, 16/16 feature checks per store, zero axe violations, and successful Arabic RTL rendering. Cross-browser testing reported one Shopify telemetry CORS error. These browser results were reported by that session and were not rerun in this workspace.
+The preceding QA session reported 48 smoke passes, 16/16 feature checks per store, zero axe violations, and Arabic RTL rendering. Cross-browser testing reported one Shopify telemetry CORS error. These browser results were reported by that session and were not rerun in this workspace.
 
-### Latest Lighthouse results reported by the QA session
+### Latest reported Lighthouse results
 
-The session marked these runs valid after checking the authenticated page. Only results received so far are included. Background CPU contention was observed, especially during the Cairnfield desktop home and collection runs. Repeat those pages on a quieter machine before treating their scores as stable.
+The external QA session reported all 12 audits on authenticated preview pages for `f9e875e`. Raw Lighthouse reports were unavailable in this workspace for independent inspection. Scores below are performance, in home / collection / product order. Accessibility was reported as 97–100.
 
-| Store | Page | Mobile performance / accessibility | Desktop performance / accessibility |
-|---|---|---|---|
-| Cairnfield | Home | 60 / 100 | 76 / 100 |
-| Cairnfield | Collection | 69 / 100 | 69 / 100 |
-| Cairnfield | Product | 57 / 100 | 96 / 100 |
-| Daylight | Home | 54 / 97 | Pending |
-| Daylight | Collection | Pending | Pending |
-| Daylight | Product | Pending | Pending |
+| Store | Device | Home | Collection | Product | Performance average |
+|---|---|---:|---:|---:|---:|
+| Cairnfield | Mobile | 60 | 69 | 57 | 62 |
+| Cairnfield | Desktop, initial | 76 | 69 | 96 | 80.3 |
+| Cairnfield | Desktop, after reruns | 86 | 94 | 96 | 92 |
+| Daylight | Mobile | 54 | 57 | 56 | 55.7 |
+| Daylight | Desktop, after reruns | 93 | 99 | 73 | 88.3 |
 
-Cairnfield three-page averages are 62 mobile and 80.3 desktop for performance, and 100 for accessibility on both. Daylight averages remain unknown. Shopify specifies averages of at least 60 performance and 90 accessibility for both devices. These observations do not guarantee the review team's results. The owner's 90+ mobile performance target remains unmet.
+Daylight mobile is below Shopify's minimum average of 60. Background load and Shopify scripts may have affected the readings. Repeat on a quieter machine and retain reports before deciding readiness. The 90+ mobile performance target remains unmet. Shopify's minimum accessibility average is 90 for both devices.
 
-Shopify's Partner Dashboard confirmed the reopened listing accepted the replacement ZIP and showed both presets as Info complete. The listing remains unsubmitted.
-
-The listing's uniqueness description was updated to cover the gear ledger, merchant-defined specifications, terrain ratings, comparison, preset layouts and localization. The dashboard confirmed the draft was saved. Support and documentation URLs returned HTTP 200; support form delivery was not tested.
+The Partner Dashboard showed Draft and Info complete for both presets. The uniqueness description, testing instructions and removal of the optional Lookbooks tag were saved and verified after reload. The draft remains unsubmitted. Support and documentation URLs returned HTTP 200; support form delivery was not tested.
 
 ## Historical runs from 2026-12-18
 
