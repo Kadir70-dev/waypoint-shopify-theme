@@ -8,7 +8,7 @@ The current Partner page still shows a Draft at USD 420 with both presets marked
 
 Latest separate Lighthouse report: 60 valid runs. Base-theme mobile averages were reported as approximately 64 (Cairnfield) and 63 (Daylight); mobile home medians were 54 and 55. Accessibility was 97–100 and desktop performance 93–99. The CSS comparison was mixed, with only one desktop run per cell, and no CSS change was retained. Raw results are not present in this repository. See the QA results document for the evidence limits.
 
-Before submission, complete the synthetic filter test, gift-card image check and collection-title review. Confirm any remaining manual checks. The Partner Agreement checkbox and Submit action are for Abdul to review and complete.
+Before submission, filter coverage beyond availability and price remains unverified because Search & Discovery is not installed. Read-only admin review confirmed active gift-card products with images on both demo stores. Four demo collection titles still contain ampersands: Cairnfield “Backpacks & Bags” and “Camp & Shelter”; Daylight “Camp & Shelter” and “Accessories & Essentials”. They were left unchanged because no official issue was established. Manual browser/device/screen-reader checks remain outstanding. Abdul must personally review the Partner Agreement and submit.
 
 
 ## Candidate
