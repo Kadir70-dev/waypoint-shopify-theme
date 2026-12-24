@@ -6,7 +6,7 @@ A separate QA report gives mobile Lighthouse averages of approximately 64 for Ca
 
 The live Partner draft page was checked again. It shows Draft, USD 420, both presets as Info complete, and the saved uniqueness description. The Shopify UI does not expose an uploaded ZIP checksum or a download. The report says the uploaded build is from f9e875e and has SHA-256 prefix `d999f4f9`. The ZIP available in this workspace has SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`; its 252 packaged theme files match f9e875e byte-for-byte. Both are reported as builds from f9e875e, but package-byte equivalence is unverified. The uploaded bytes cannot be independently compared through the Partner UI, so no replacement upload was made.
 
-Still open: synthetic filter verification, gift-card image review, review of four collection titles, manual browser/device/screen-reader checks, and the owner's final legal attestation and submission.
+Still open: filter types beyond the configured availability and price filters (Search & Discovery remains uninstalled), manual browser/device/screen-reader checks, and the owner's final legal attestation and submission. Read-only admin review on 2026-12-24 confirmed the Cairnfield gift-card product is Active and has an image; the Daylight gift-card image and product were also present in admin. The four remaining ampersand collection titles are Cairnfield “Backpacks & Bags” and “Camp & Shelter”, and Daylight “Camp & Shelter” and “Accessories & Essentials”. No collection titles were changed; they are demo content and no official naming issue was established.
 
 ## 2026-12-23 status
 
