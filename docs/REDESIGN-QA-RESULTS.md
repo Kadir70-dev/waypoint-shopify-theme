@@ -1,5 +1,13 @@
 # Redesign QA results (actual runs)
 
+## 2026-12-24 external Lighthouse rerun report
+
+A separate Claude session reported 60 completed Lighthouse runs, all against authenticated storefront pages. Raw JSON, logs and the median table were saved outside this repository, so the individual page scores could not be independently checked here.
+
+The reported base-theme sample had three runs per page/device cell. Its mobile three-page averages were approximately 64 for Cairnfield and 63 for Daylight. Home-page medians were 54 and 55. Desktop performance was reported between 93 and 99. Accessibility was reported between 97 and 100 on every page. Shopify's standard gate is the plain three-page average for each device, so a home-page score below 60 does not alone fail that gate. The mobile averages are close to the threshold and the 90+ mobile goal remains unmet.
+
+The CSS consolidation comparison had three mobile runs per cell but only one desktop run per cell. Results were mixed, with small regressions on several pages and a Daylight mobile-home gain from 55 to 61. The experiment was not retained. Desktop comparisons are inconclusive with one run per cell. The source and release ZIP remain based on f9e875e.
+
 ## 2026-12-23 candidate status
 
 Theme source: `f9e875ef5c0031911329b54395077ef344d2106b`. Official Theme Check inspected 208 files with zero offenses. JSON validation passed for 149 files and schemas. The Shopify CLI package passed ZIP integrity and preset validation (252 files, 6,492,862 bytes, SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`). This is the ZIP uploaded to the draft.
