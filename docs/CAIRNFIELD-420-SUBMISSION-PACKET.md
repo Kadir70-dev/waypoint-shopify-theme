@@ -2,6 +2,15 @@
 
 Updated 2026-12-23. Theme Store listing 7265 is a reopened, **unsubmitted draft**. Shopify showed Info complete for Cairnfield and Daylight. The listing description, testing instructions and optional Lookbooks tag were corrected and verified after reload. No live store theme was published.
 
+## 2026-12-24 update
+
+The current Partner page still shows a Draft at USD 420 with both presets marked Info complete. It displays the saved uniqueness description. The Shopify page does not provide a ZIP download or checksum. The separate Claude report identifies an uploaded build with SHA-256 prefix `d999f4f9`, built from f9e875e. The workspace candidate has SHA-256 `3974e4d75b5d897ef3d11ad7cf609aa25cb184a5d295f83f57cebe94afc194bc`; its 252 theme files match f9e875e byte-for-byte. Both builds are reported as sourced from f9e875e, but the uploaded package bytes cannot be compared from the Partner UI. No replacement upload was made because it could clear preset fields.
+
+Latest separate Lighthouse report: 60 valid runs. Base-theme mobile averages were reported as approximately 64 (Cairnfield) and 63 (Daylight); mobile home medians were 54 and 55. Accessibility was 97–100 and desktop performance 93–99. The CSS comparison was mixed, with only one desktop run per cell, and no CSS change was retained. Raw results are not present in this repository. See the QA results document for the evidence limits.
+
+Before submission, complete the synthetic filter test, gift-card image check and collection-title review. Confirm any remaining manual checks. The Partner Agreement checkbox and Submit action are for Abdul to review and complete.
+
+
 ## Candidate
 
 - Theme code: `f9e875ef5c0031911329b54395077ef344d2106b` on `redesign/distinctive-outdoor-system`.
